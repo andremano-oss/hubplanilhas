@@ -1,970 +1,1440 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hub Planilhas | Gestão Simplificada & Cursos de Excel Corporativo</title>
-    <!-- Favicon Oficial -->
-    <link rel="icon" type="image/png" href="FavIcon.png">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Google Fonts: Montserrat & Poppins -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hub Planilhas | Gestão Simplificada &amp; Cursos de Excel Corporativo</title>
+  <meta
+    name="description"
+    content="Site oficial da Hub Planilhas: cursos ao vivo de Excel corporativo, planilhas de gestão prontas e simulador de funil de vendas."
+  />
+  <meta property="og:title" content="Hub Planilhas | Gestão Simplificada &amp; Cursos de Excel Corporativo" />
+  <meta
+    property="og:description"
+    content="Domine o Excel e o Google Sheets focado 100% no mercado corporativo ou utilize nossas planilhas de gestão automatizadas."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            navy: '#0D264C',
-                            navyDark: '#081933',
-                            emerald: '#26C983',
-                            emeraldHover: '#1eb072',
-                            grayLight: '#EBEBEB',
-                            orange: '#FF9012'
-                        }
-                    },
-                    fontFamily: {
-                        heading: ['Montserrat', 'sans-serif'],
-                        body: ['Poppins', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body { font-family: 'Poppins', sans-serif; }
-        h1, h2, h3, h4, h5, h6 { font-family: 'Montserrat', sans-serif; }
-        .glass-card {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-        }
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 6px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: #f1f1f1;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #26C983;
-            border-radius: 4px;
-        }
-    </style>
+  <link rel="icon" type="image/png" href="FavIcon.png" />
+
+  <!-- Google Fonts: Montserrat, Poppins e JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#0D264C',
+              navyDark: '#081933',
+              emerald: '#26C983',
+              emeraldHover: '#1eb072',
+              orange: '#FF9012',
+            },
+          },
+          fontFamily: {
+            heading: ['Montserrat', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            body: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+      text-wrap: balance;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
-<body class="bg-gray-50 text-gray-800 antialiased selection:bg-brand-emerald selection:text-white">
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-[#26C983] selection:text-[#081933]">
+  <div class="min-h-screen flex flex-col">
+    <!-- HEADER -->
+    <header class="sticky top-0 z-50 bg-[#081933]/95 backdrop-blur border-b border-white/10 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-8">
+        <a
+          href="#"
+          class="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#26C983] rounded-lg"
+          aria-label="Hub Planilhas"
+        >
+          <img
+            src="https://www.hubplanilhas.com.br/imagens/LogoHubPlanilhas.png"
+            alt="Hub Planilhas"
+            referrerpolicy="no-referrer"
+            class="h-9 w-auto object-contain"
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+          />
+          <span class="hidden inline-flex items-center gap-2.5 whitespace-nowrap shrink-0">
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#26C983" fill-opacity="0.16" />
+              <rect x="6" y="7" width="8" height="8" rx="2" fill="#26C983" />
+              <rect x="17" y="7" width="9" height="8" rx="2" fill="#FFFFFF" fill-opacity="0.9" />
+              <rect x="6" y="18" width="8" height="7" rx="2" fill="#FFFFFF" fill-opacity="0.65" />
+              <rect x="17" y="18" width="9" height="7" rx="2" fill="#26C983" fill-opacity="0.7" />
+            </svg>
+            <span class="font-heading font-extrabold tracking-tight text-white text-lg">
+              Hub <span class="text-[#26C983]">Planilhas</span>
+            </span>
+          </span>
+        </a>
 
-    <!-- HEADER / NAVIGATION -->
-    <header class="sticky top-0 z-50 bg-brand-navyDark/95 text-white backdrop-blur border-b border-white/10 shadow-lg">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <!-- LOGO COM URL OFICIAL -->
-            <a href="#" class="flex items-center gap-3 group">
-                <img src="http://www.hubplanilhas.com.br/imagens/LogoHubPlanilhas.png" alt="Hub Planilhas" class="h-10 w-auto object-contain group-hover:scale-105 transition-transform" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'40\'><text x=\'0\' y=\'25\' fill=\'%2326C983\' font-family=\'Montserrat\' font-size=\'18\' font-weight=\'bold\'>HUB PLANILHAS</text></svg>';">
-            </a>
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+          <a href="#cursos" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Cursos</a>
+          <a href="#planilhas" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Planilhas e Apps</a>
+          <a href="#calculadora" class="hover:text-[#26C983] transition-colors whitespace-nowrap shrink-0">Simulador</a>
+          <a href="#mentor" class="hover:text-white transition-colors whitespace-nowrap shrink-0">O Mentor</a>
+          <a href="#faq" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Dúvidas</a>
+        </nav>
 
-            <!-- DESKTOP MENU -->
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
-                <a href="#cursos" class="hover:text-brand-emerald transition-colors">Cursos Ao Vivo</a>
-                <a href="#planilhas" class="hover:text-brand-emerald transition-colors">Planilhas Prontas</a>
-                <a href="#calculadora" class="hover:text-brand-emerald transition-colors flex items-center gap-1.5 text-brand-emerald">
-                    <i data-lucide="calculator" class="w-4 h-4"></i> Simular Funil
-                </a>
-                <a href="#mentor" class="hover:text-brand-emerald transition-colors">O Mentor</a>
-                <a href="#faq" class="hover:text-brand-emerald transition-colors">Dúvidas</a>
-            </nav>
-
-            <!-- MOBILE MENU BUTTON -->
-            <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-white p-2">
-                <i data-lucide="menu" class="w-6 h-6"></i>
-            </button>
+        <div class="flex items-center gap-3 shrink-0">
+          <a
+            href="#cursos"
+            class="hidden md:inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold text-[#081933] bg-[#26C983] hover:bg-[#1eb072] transition-colors whitespace-nowrap shrink-0"
+          >
+            Ver Cursos
+          </a>
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+            class="md:hidden text-slate-200 hover:text-white p-2 rounded-lg"
+          >
+            <i data-lucide="menu" id="mobile-menu-icon-open" class="w-6 h-6"></i>
+            <i data-lucide="x" id="mobile-menu-icon-close" class="w-6 h-6 hidden"></i>
+          </button>
         </div>
+      </div>
 
-        <!-- MOBILE MENU CONTAINER -->
-        <div id="mobile-menu" class="hidden md:hidden bg-brand-navyDark border-b border-white/10 px-4 pt-2 pb-6 space-y-3">
-            <a href="#cursos" class="block py-2 text-gray-300 hover:text-brand-emerald">Cursos Ao Vivo</a>
-            <a href="#planilhas" class="block py-2 text-gray-300 hover:text-brand-emerald">Planilhas Prontas</a>
-            <a href="#calculadora" class="block py-2 text-brand-emerald font-semibold">Simular Funil de Vendas</a>
-            <a href="#mentor" class="block py-2 text-gray-300 hover:text-brand-emerald">O Mentor</a>
-            <a href="#faq" class="block py-2 text-gray-300 hover:text-brand-emerald">Dúvidas Frequentes</a>
-        </div>
+      <div id="mobile-menu" class="hidden md:hidden bg-[#081933] border-t border-white/10 px-4 py-4 space-y-2">
+        <a href="#cursos" class="mobile-nav-link block py-2.5 px-2 text-sm text-slate-200 hover:text-[#26C983] rounded-lg">Cursos Ao Vivo</a>
+        <a href="#planilhas" class="mobile-nav-link block py-2.5 px-2 text-sm text-slate-200 hover:text-[#26C983] rounded-lg">Planilhas e Apps</a>
+        <a href="#calculadora" class="mobile-nav-link block py-2.5 px-2 text-sm text-slate-200 hover:text-[#26C983] rounded-lg">Simular Funil de Vendas</a>
+        <a href="#mentor" class="mobile-nav-link block py-2.5 px-2 text-sm text-slate-200 hover:text-[#26C983] rounded-lg">O Mentor</a>
+        <a href="#faq" class="mobile-nav-link block py-2.5 px-2 text-sm text-slate-200 hover:text-[#26C983] rounded-lg">Dúvidas Frequentes</a>
+        <a href="#cursos" class="mobile-nav-link mt-2 block text-center w-full py-2.5 px-4 rounded-lg bg-[#26C983] text-[#081933] font-semibold text-sm">Ver Cursos Ao Vivo</a>
+      </div>
     </header>
 
-    <!-- HERO SECTION -->
-    <section class="relative bg-gradient-to-b from-brand-navyDark via-brand-navy to-gray-900 text-white pt-12 pb-24 md:pt-20 md:pb-32 overflow-hidden">
-        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#26C983 1px, transparent 1px); background-size: 24px 24px;"></div>
-        
+    <main class="flex-1">
+      <!-- HERO -->
+      <section class="relative bg-gradient-to-b from-[#081933] via-[#0D264C] to-[#0a1e3c] text-white pt-14 pb-20 lg:pt-20 lg:pb-24 overflow-hidden">
+        <div
+          class="absolute inset-0 opacity-[0.07] pointer-events-none"
+          style="background-image: radial-gradient(#26C983 1px, transparent 1px); background-size: 26px 26px;"
+          aria-hidden="true"
+        ></div>
+
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                
-                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-emerald/10 border border-brand-emerald/30 text-brand-emerald text-xs font-semibold uppercase tracking-wider">
-                        <span class="w-2 h-2 rounded-full bg-brand-emerald animate-ping"></span>
-                        Inscrições Abertas • Turmas Reduzidas (Máx. 10 Alunos)
-                    </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+            <div class="lg:col-span-7 flex flex-col justify-center space-y-6 text-center lg:text-left">
+              <p class="text-xs sm:text-sm font-medium text-[#26C983] tracking-wide">
+                Inscrições abertas · Turmas reduzidas de até 10 alunos
+              </p>
 
-                    <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-                        Pare de perder horas limpando tabelas. Transforme dados brutos em <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-emerald via-emerald-300 to-teal-200">decisões estratégicas</span>.
-                    </h1>
+              <h1 class="font-heading font-extrabold text-[clamp(2rem,3.8vw,3.35rem)] leading-[1.12] tracking-tight text-white">
+                Pare de perder horas limpando tabelas. Transforme dados brutos em
+                <span class="text-[#26C983]">decisões estratégicas</span>.
+              </h1>
 
-                    <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 font-light leading-relaxed">
-                        O Ponto Central de Referência para Empreendedores e Analistas. Domine o Excel & Google Sheets focado 100% no mercado corporativo ou utilize nossas planilhas de gestão automatizadas.
-                    </p>
+              <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                O ponto central de referência para empreendedores e analistas. Domine o Excel e o
+                Google Sheets focado 100% no mercado corporativo ou utilize nossas planilhas de
+                gestão automatizadas.
+              </p>
 
-                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
-                        <a href="#cursos" class="w-full sm:w-auto bg-brand-emerald hover:bg-brand-emeraldHover text-brand-navyDark font-heading font-bold px-8 py-4 rounded-xl text-base shadow-xl hover:shadow-emerald-500/20 transition-all flex items-center justify-center gap-2 transform hover:-translate-y-0.5">
-                            Ver Curso de Excel Ao Vivo <i data-lucide="arrow-right" class="w-5 h-5"></i>
-                        </a>
-                        <a href="#planilhas" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white border border-white/20 font-heading font-medium px-6 py-4 rounded-xl text-base transition-all flex items-center justify-center gap-2">
-                            <i data-lucide="download" class="w-5 h-5 text-brand-emerald"></i> Explorar Planilhas Prontas
-                        </a>
-                    </div>
-
-                    <div class="pt-8 border-t border-white/10 grid grid-cols-3 gap-4 text-center lg:text-left">
-                        <div>
-                            <p class="font-heading text-2xl font-bold text-white">100%</p>
-                            <p class="text-xs text-gray-400">Aulas Ao Vivo com Casos Reais</p>
-                        </div>
-                        <div>
-                            <p class="font-heading text-2xl font-bold text-brand-emerald">10 Alunos</p>
-                            <p class="text-xs text-gray-400">Limite Por Turma p/ Suporte</p>
-                        </div>
-                        <div>
-                            <p class="font-heading text-2xl font-bold text-white">0% Teoria Rasa</p>
-                            <p class="text-xs text-gray-400">Foco em Soluções Corporativas</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-5">
-                    <div class="glass-card bg-brand-navyDark/90 border border-white/15 rounded-2xl p-6 shadow-2xl relative">
-                        <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
-                            <div class="flex items-center gap-2">
-                                <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
-                                <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
-                                <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
-                            </div>
-                            <span class="text-xs text-gray-400 font-mono">Hub_Dashboard_Preview.xlsx</span>
-                        </div>
-
-                        <div class="space-y-4">
-                            <div class="grid grid-cols-2 gap-3">
-                                <div class="bg-white/5 p-3 rounded-xl border border-white/10">
-                                    <span class="text-[11px] text-gray-400 block">Faturamento Previsto</span>
-                                    <span class="text-lg font-bold text-brand-emerald font-heading">R$ 197.450</span>
-                                    <span class="text-[10px] text-emerald-400 flex items-center gap-1 mt-1"><i data-lucide="trending-up" class="w-3 h-3"></i> +14.2% vs Meta</span>
-                                </div>
-                                <div class="bg-white/5 p-3 rounded-xl border border-white/10">
-                                    <span class="text-[11px] text-gray-400 block">SLA de Entregas</span>
-                                    <span class="text-lg font-bold text-white font-heading">98,4%</span>
-                                    <span class="text-[10px] text-brand-emerald flex items-center gap-1 mt-1"><i data-lucide="check-circle" class="w-3 h-3"></i> Dentro do Alvo</span>
-                                </div>
-                            </div>
-
-                            <div class="bg-white/5 rounded-xl border border-white/10 overflow-hidden text-xs">
-                                <div class="bg-brand-navy p-2 font-semibold text-gray-300 grid grid-cols-4 gap-2 border-b border-white/10">
-                                    <span>Região</span>
-                                    <span>Contratos</span>
-                                    <span>Faturamento</span>
-                                    <span class="text-right">Status SLA</span>
-                                </div>
-                                <div class="p-2 grid grid-cols-4 gap-2 border-b border-white/5 text-gray-300 items-center">
-                                    <span>Sudeste</span>
-                                    <span>1.420</span>
-                                    <span>R$ 84.500</span>
-                                    <span class="text-right text-brand-emerald font-semibold">100% OK</span>
-                                </div>
-                                <div class="p-2 grid grid-cols-4 gap-2 border-b border-white/5 text-gray-300 items-center bg-white/[0.02]">
-                                    <span>Sul</span>
-                                    <span>890</span>
-                                    <span>R$ 52.100</span>
-                                    <span class="text-right text-brand-emerald font-semibold">100% OK</span>
-                                </div>
-                                <div class="p-2 grid grid-cols-4 gap-2 text-gray-300 items-center">
-                                    <span>Nordeste</span>
-                                    <span>650</span>
-                                    <span>R$ 41.200</span>
-                                    <span class="text-right text-brand-orange font-bold">Atenção</span>
-                                </div>
-                            </div>
-
-                            <div class="bg-gradient-to-r from-brand-emerald/20 to-teal-500/20 border border-brand-emerald/40 p-3 rounded-xl flex items-center justify-between">
-                                <div class="flex items-center gap-2.5">
-                                    <i data-lucide="sparkles" class="w-5 h-5 text-brand-emerald"></i>
-                                    <span class="text-xs font-medium text-white">Calculadora de Funil de Vendas incluída!</span>
-                                </div>
-                                <a href="#calculadora" class="text-xs bg-brand-emerald text-brand-navyDark font-bold px-2.5 py-1.5 rounded hover:bg-white transition-colors">Testar</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
+              <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                <a
+                  href="#cursos"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#26C983] hover:bg-[#1eb072] text-[#081933] font-heading font-bold px-7 py-3.5 rounded-xl text-sm sm:text-base transition-colors whitespace-nowrap"
+                >
+                  Ver Curso de Excel Ao Vivo
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <a
+                  href="#planilhas"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-white/25 hover:bg-white/10 text-white font-medium px-6 py-3.5 rounded-xl text-sm sm:text-base transition-colors whitespace-nowrap"
+                >
+                  <i data-lucide="download" class="w-4 h-4 text-[#26C983]"></i>
+                  Explorar Planilhas e Apps
+                </a>
+              </div>
             </div>
-        </div>
-    </section>
 
-    <!-- CURSOS AO VIVO SECTION -->
-    <section id="cursos" class="py-20 bg-white border-b border-gray-200">
+            <!-- Interactive Spreadsheet Preview -->
+            <div class="lg:col-span-5 flex flex-col">
+              <div class="h-full bg-[#081933]/90 border border-white/15 rounded-2xl p-6 shadow-2xl flex flex-col justify-between gap-5">
+                <div class="flex items-center justify-between gap-3 pb-4 border-b border-white/10">
+                  <span class="font-mono text-xs text-slate-300 truncate">Hub_Dashboard_Preview.xlsx</span>
+                  <div class="flex items-center gap-1 p-0.5 bg-white/5 rounded-lg shrink-0" id="preview-region-tabs">
+                    <button type="button" data-region="Todas" class="preview-tab px-2 py-1 text-[11px] font-medium rounded-md transition-colors whitespace-nowrap bg-[#26C983] text-[#081933]">Geral</button>
+                    <button type="button" data-region="Sudeste" class="preview-tab px-2 py-1 text-[11px] font-medium rounded-md transition-colors whitespace-nowrap text-slate-300 hover:text-white">Sud</button>
+                    <button type="button" data-region="Sul" class="preview-tab px-2 py-1 text-[11px] font-medium rounded-md transition-colors whitespace-nowrap text-slate-300 hover:text-white">Sul</button>
+                    <button type="button" data-region="Nordeste" class="preview-tab px-2 py-1 text-[11px] font-medium rounded-md transition-colors whitespace-nowrap text-slate-300 hover:text-white">Nor</button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                    <span class="text-xs text-slate-400 block">Faturamento previsto</span>
+                    <span id="preview-fat" class="font-heading font-bold text-xl text-[#26C983] tabular-nums block mt-1">R$ 177.800</span>
+                    <span id="preview-contratos" class="text-[11px] text-emerald-300 mt-1 block tabular-nums">2.960 contratos ativos</span>
+                  </div>
+                  <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                    <span class="text-xs text-slate-400 block">SLA de entregas</span>
+                    <span id="preview-sla" class="font-heading font-bold text-xl text-white tabular-nums block mt-1">98,4%</span>
+                    <span class="text-[11px] text-slate-300 mt-1 block">Meta corporativa: 95%</span>
+                  </div>
+                </div>
+
+                <div class="border border-white/10 rounded-xl overflow-hidden text-xs">
+                  <div class="bg-[#0D264C] px-3 py-2.5 font-semibold text-slate-300 grid grid-cols-12 gap-2 border-b border-white/10">
+                    <span class="col-span-3">Região</span>
+                    <span class="col-span-3 text-right">Contratos</span>
+                    <span class="col-span-3 text-right">Receita</span>
+                    <span class="col-span-3 text-right">SLA</span>
+                  </div>
+                  <div id="preview-rows"></div>
+                </div>
+
+                <div class="flex items-center justify-between gap-3 pt-2 border-t border-white/10 text-xs">
+                  <span class="text-slate-300">Calculadora de Funil de Vendas incluída</span>
+                  <a href="#calculadora" class="text-[#26C983] hover:text-white font-semibold whitespace-nowrap shrink-0">Testar agora →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-14 pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center lg:text-left">
+            <div>
+              <p class="font-heading text-2xl font-bold text-white tabular-nums">100%</p>
+              <p class="text-xs text-slate-300 mt-1">Aulas ao vivo via Google Meet com estudos de caso reais</p>
+            </div>
+            <div>
+              <p class="font-heading text-2xl font-bold text-[#26C983] tabular-nums">Máx. 10 alunos</p>
+              <p class="text-xs text-slate-300 mt-1">Limite por turma para suporte individual nas planilhas</p>
+            </div>
+            <div>
+              <p class="font-heading text-2xl font-bold text-white">0% teoria rasa</p>
+              <p class="text-xs text-slate-300 mt-1">Foco total em cenários corporativos e processos seletivos</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CURSOS AO VIVO -->
+      <section id="cursos" class="py-20 bg-white border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
-                <span class="text-brand-emerald font-semibold text-sm uppercase tracking-widest bg-brand-emerald/10 px-3 py-1 rounded-full">Capacitação Profissional</span>
-                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-navy">
-                    Treinamentos 100% Voltados para o Ambiente Corporativo
-                </h2>
-                <p class="text-gray-600 text-base">
-                    Esqueça o "curso básico" de lista de compras. Aqui você aprende resolvendo estudos de caso reais de empresas, com turmas reduzidas e suporte direto do instrutor.
-                </p>
-            </div>
+          <div class="max-w-3xl mx-auto text-center space-y-3 mb-14">
+            <p class="text-xs font-semibold text-[#188c5b] tracking-wide">Capacitação profissional</p>
+            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-[#0D264C]">
+              Treinamentos voltados para o ambiente corporativo
+            </h2>
+            <p class="text-slate-600 text-base leading-relaxed">
+              Esqueça o curso básico de lista de compras. Aqui você aprende resolvendo estudos de
+              caso reais de empresas, com turmas reduzidas e suporte direto do instrutor.
+            </p>
+          </div>
 
-            <!-- CONTAINER DINÂMICO DOS CARDS DE CURSOS -->
-            <div id="cursos-cards-container" class="space-y-12">
-                <!-- Os cards de cursos serão renderizados dinamicamente pelo JavaScript abaixo baseado no Google Sheets -->
-            </div>
-
+          <div id="cursos-container" class="space-y-8"></div>
         </div>
-    </section>
+      </section>
 
-    <!-- SIMULADOR INTERATIVO / CALCULADORA DE FUNIL DE VENDAS -->
-    <section id="calculadora" class="py-20 bg-brand-navy text-white relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            
-            <div class="text-center max-w-3xl mx-auto space-y-3 mb-12">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-emerald/20 text-brand-emerald text-xs font-semibold">
-                    <i data-lucide="calculator" class="w-4 h-4"></i> Ferramenta Gratuita Hub Planilhas
-                </div>
-                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold">
-                    Simulador de Previsibilidade de Vendas
-                </h2>
-                <p class="text-gray-300 text-sm sm:text-base">
-                    Calcule exatamente a quantidade de visitantes, leads e oportunidades necessárias para atingir sua meta comercial.
-                </p>
-            </div>
-
-            <div class="bg-brand-navyDark border border-white/10 rounded-2xl p-6 sm:p-10 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8">
-                
-                <div class="lg:col-span-6 space-y-5">
-                    <h3 class="font-heading font-bold text-lg text-brand-emerald flex items-center gap-2">
-                        <i data-lucide="sliders" class="w-5 h-5"></i> 1. Insira os Dados do Seu Negócio
-                    </h3>
-
-                    <div>
-                        <label class="block text-xs font-medium text-gray-300 mb-1">Meta de Receita Mensal (R$)</label>
-                        <div class="relative">
-                            <span class="absolute left-3 top-3 text-gray-400 text-sm">R$</span>
-                            <input type="number" id="input-meta" value="50000" class="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-white focus:outline-none focus:border-brand-emerald text-sm">
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-medium text-gray-300 mb-1">Ticket Médio (R$)</label>
-                            <div class="relative">
-                                <span class="absolute left-3 top-3 text-gray-400 text-sm">R$</span>
-                                <input type="number" id="input-ticket" value="2500" class="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-white focus:outline-none focus:border-brand-emerald text-sm">
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-medium text-gray-300 mb-1">Clientes Necessários</label>
-                            <input type="text" id="calc-clientes-req" readonly value="20" class="w-full bg-white/10 border border-white/10 rounded-xl px-4 py-2.5 text-brand-emerald font-bold text-sm cursor-not-allowed">
-                        </div>
-                    </div>
-
-                    <div class="pt-2 border-t border-white/10 space-y-3">
-                        <span class="text-xs font-semibold text-gray-400 block">Taxas de Conversão do Seu Funil (%)</span>
-                        
-                        <div class="grid grid-cols-3 gap-3 text-xs">
-                            <div>
-                                <label class="block text-gray-400 mb-1">Visitante ➔ Lead</label>
-                                <input type="number" id="tx-vis-lead" value="5" step="0.5" class="w-full bg-white/5 border border-white/10 rounded-lg p-2 text-white focus:outline-none focus:border-brand-emerald">
-                            </div>
-                            <div>
-                                <label class="block text-gray-400 mb-1">Lead ➔ Oportunidade</label>
-                                <input type="number" id="tx-lead-opp" value="20" step="0.5" class="w-full bg-white/5 border border-white/10 rounded-lg p-2 text-white focus:outline-none focus:border-brand-emerald">
-                            </div>
-                            <div>
-                                <label class="block text-gray-400 mb-1">Oportunidade ➔ Cliente</label>
-                                <input type="number" id="tx-opp-cli" value="25" step="0.5" class="w-full bg-white/5 border border-white/10 rounded-lg p-2 text-white focus:outline-none focus:border-brand-emerald">
-                            </div>
-                        </div>
-                    </div>
-
-                    <button onclick="calcularFunil()" class="w-full bg-brand-emerald hover:bg-brand-emeraldHover text-brand-navyDark font-bold py-3 rounded-xl transition-all shadow-md flex items-center justify-center gap-2">
-                        <i data-lucide="refresh-cw" class="w-4 h-4"></i> Recalcular Previsibilidade
-                    </button>
-                </div>
-
-                <div class="lg:col-span-6 bg-white/5 border border-white/10 rounded-xl p-6 flex flex-col justify-between">
-                    <div>
-                        <h3 class="font-heading font-bold text-lg text-white mb-4 flex items-center justify-between">
-                            <span>2. Necessidade do Funil</span>
-                            <span class="text-xs font-normal text-gray-400">Metas Mensais</span>
-                        </h3>
-
-                        <div class="space-y-3">
-                            <div class="bg-brand-navy p-3 rounded-xl border-l-4 border-blue-400 flex items-center justify-between">
-                                <div class="flex items-center gap-2">
-                                    <i data-lucide="globe" class="w-4 h-4 text-blue-400"></i>
-                                    <span class="text-xs text-gray-300">Visitantes Mês</span>
-                                </div>
-                                <span id="res-vis" class="font-heading font-bold text-lg text-white">8.000</span>
-                            </div>
-
-                            <div class="bg-brand-navy p-3 rounded-xl border-l-4 border-indigo-400 flex items-center justify-between ml-2">
-                                <div class="flex items-center gap-2">
-                                    <i data-lucide="users" class="w-4 h-4 text-indigo-400"></i>
-                                    <span class="text-xs text-gray-300">Leads Necessários</span>
-                                </div>
-                                <span id="res-leads" class="font-heading font-bold text-lg text-white">400</span>
-                            </div>
-
-                            <div class="bg-brand-navy p-3 rounded-xl border-l-4 border-teal-400 flex items-center justify-between ml-4">
-                                <div class="flex items-center gap-2">
-                                    <i data-lucide="target" class="w-4 h-4 text-teal-400"></i>
-                                    <span class="text-xs text-gray-300">Oportunidades (SQL)</span>
-                                </div>
-                                <span id="res-opps" class="font-heading font-bold text-lg text-white">80</span>
-                            </div>
-
-                            <div class="bg-brand-emerald/20 p-3 rounded-xl border-l-4 border-brand-emerald flex items-center justify-between ml-6">
-                                <div class="flex items-center gap-2">
-                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-emerald"></i>
-                                    <span class="text-xs font-bold text-brand-emerald">Clientes Fechados</span>
-                                </div>
-                                <span id="res-clientes" class="font-heading font-bold text-xl text-brand-emerald">20</span>
-                            </div>
-                        </div>
-
-                        <div class="mt-6 pt-4 border-t border-white/10 grid grid-cols-2 gap-3 text-center">
-                            <div class="bg-white/5 p-2.5 rounded-lg">
-                                <span class="text-[10px] text-gray-400 uppercase block">Meta de Leads / Dia</span>
-                                <span id="res-lead-dia" class="font-bold text-sm text-white">20 / dia</span>
-                            </div>
-                            <div class="bg-white/5 p-2.5 rounded-lg">
-                                <span class="text-[10px] text-gray-400 uppercase block">Meta de Leads / Semana</span>
-                                <span id="res-lead-sem" class="font-bold text-sm text-white">100 / sem</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="mt-6">
-                        <a href="https://hotmart.com/pt-br/marketplace/produtos/planilha-de-gestao-de-vendas-otimize-seu-funil-e-alcance-suas-metas/F100803453E" target="_blank" class="w-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs text-white font-medium py-2.5 rounded-lg transition-colors flex items-center justify-center gap-2 text-center">
-                            <i data-lucide="download" class="w-4 h-4 text-brand-emerald"></i> Baixar Planilha Completa de Funil
-                        </a>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- LOJA DE PLANILHAS PRONTAS SECTION -->
-    <section id="planilhas" class="py-20 bg-gray-50">
+      <!-- SIMULADOR DE FUNIL DE VENDAS -->
+      <section id="calculadora" class="py-20 bg-[#0D264C] text-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
-                <span class="text-brand-navy font-semibold text-sm uppercase tracking-widest bg-gray-200 px-3 py-1 rounded-full">Ferramentas Prontas</span>
-                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-navy">
-                    Planilhas Inteligentes para Empreendedores
-                </h2>
-                <p class="text-gray-600 text-base">
-                    Modelos prontos, testados e automatizados para quem precisa acompanhar indicadores comerciais, financeiros e operacionais sem a complexidade de sistemas caros.
-                </p>
+          <div class="max-w-3xl mx-auto text-center space-y-3 mb-12">
+            <p class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#26C983]">
+              <i data-lucide="calculator" class="w-4 h-4"></i>
+              Ferramenta gratuita Hub Planilhas
+            </p>
+            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold">
+              Simulador de Previsibilidade de Vendas
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base">
+              Calcule exatamente a quantidade de visitantes, leads e oportunidades necessárias para
+              atingir sua meta comercial.
+            </p>
+          </div>
+
+          <div class="bg-[#081933] border border-white/10 rounded-2xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+            <div class="lg:col-span-6 space-y-5">
+              <h3 class="font-heading font-bold text-lg text-[#26C983]">1. Insira os dados do seu negócio</h3>
+
+              <div>
+                <label for="sim-meta" class="block text-xs font-medium text-slate-300 mb-1.5">Meta de Receita Mensal (R$)</label>
+                <div class="relative">
+                  <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">R$</span>
+                  <input id="sim-meta" type="number" min="0" value="50000" class="w-full bg-white/5 border border-white/15 rounded-xl pl-10 pr-4 py-2.5 text-white tabular-nums text-sm focus:outline-none focus:border-[#26C983]" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="sim-ticket" class="block text-xs font-medium text-slate-300 mb-1.5">Ticket Médio (R$)</label>
+                  <div class="relative">
+                    <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">R$</span>
+                    <input id="sim-ticket" type="number" min="1" value="2500" class="w-full bg-white/5 border border-white/15 rounded-xl pl-10 pr-4 py-2.5 text-white tabular-nums text-sm focus:outline-none focus:border-[#26C983]" />
+                  </div>
+                </div>
+                <div>
+                  <label for="sim-clientes" class="block text-xs font-medium text-slate-300 mb-1.5">Clientes Necessários</label>
+                  <input id="sim-clientes" type="text" readonly value="20" class="w-full bg-white/10 border border-white/10 rounded-xl px-4 py-2.5 text-[#26C983] font-bold tabular-nums text-sm cursor-default" />
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-white/10 space-y-3">
+                <p class="text-xs font-semibold text-slate-300">Taxas de conversão do seu funil (%)</p>
+                <div class="grid grid-cols-3 gap-3">
+                  <div>
+                    <label for="sim-vl" class="block text-[11px] text-slate-400 mb-1">Visitante → Lead</label>
+                    <input id="sim-vl" type="number" step="0.5" min="0.5" max="100" value="5" class="w-full bg-white/5 border border-white/15 rounded-lg px-3 py-2 text-white text-sm tabular-nums focus:outline-none focus:border-[#26C983]" />
+                  </div>
+                  <div>
+                    <label for="sim-lo" class="block text-[11px] text-slate-400 mb-1">Lead → Oportunidade</label>
+                    <input id="sim-lo" type="number" step="0.5" min="0.5" max="100" value="20" class="w-full bg-white/5 border border-white/15 rounded-lg px-3 py-2 text-white text-sm tabular-nums focus:outline-none focus:border-[#26C983]" />
+                  </div>
+                  <div>
+                    <label for="sim-oc" class="block text-[11px] text-slate-400 mb-1">Oport. → Cliente</label>
+                    <input id="sim-oc" type="number" step="0.5" min="0.5" max="100" value="25" class="w-full bg-white/5 border border-white/15 rounded-lg px-3 py-2 text-white text-sm tabular-nums focus:outline-none focus:border-[#26C983]" />
+                  </div>
+                </div>
+              </div>
+
+              <button id="sim-reset" type="button" class="inline-flex items-center gap-2 text-xs font-medium text-slate-300 hover:text-white pt-1">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                Restaurar cenário padrão
+              </button>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                
-                <div class="bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-xl transition-all overflow-hidden flex flex-col justify-between group">
-                    <div class="p-6 space-y-4">
-                        <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center group-hover:scale-110 transition-transform">
-                            <i data-lucide="trending-up" class="w-6 h-6"></i>
-                        </div>
-                        <span class="text-[11px] font-bold text-blue-600 uppercase tracking-wider bg-blue-50 px-2.5 py-1 rounded">Gestão Comercial</span>
-                        <h3 class="font-heading font-bold text-xl text-brand-navy">Planilha de Funil de Vendas & Previsibilidade</h3>
-                        <p class="text-xs text-gray-600 leading-relaxed">
-                            Calcule automaticamente quantas conversões precisa por etapa, identifique gargalos e preveja seu faturamento mensal com base em histórico.
-                        </p>
-                        <ul class="text-xs text-gray-500 space-y-2 pt-2">
-                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-emerald"></i> Dashboard de Conversão em tempo real</li>
-                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-emerald"></i> Cálculo automático de ticket médio</li>
-                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-emerald"></i> Suporte para Excel & Google Sheets</li>
-                        </ul>
-                    </div>
-                    <div class="p-6 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
-                        <div>
-                            <span class="text-xs text-gray-400 block">Download Imediato</span>
-                            <span class="font-heading font-bold text-lg text-brand-navy">R$ 49,90</span>
-                        </div>
-                        <a href="https://hotmart.com/pt-br/marketplace/produtos/planilha-de-gestao-de-vendas-otimize-seu-funil-e-alcance-suas-metas/F100803453E" target="_blank" class="bg-brand-navy hover:bg-brand-navyDark text-white text-xs font-bold px-4 py-2.5 rounded-lg transition-colors flex items-center gap-1.5">
-                            Adquirir <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>
-                        </a>
-                    </div>
+            <div class="lg:col-span-6 flex flex-col justify-between gap-6 lg:border-l lg:border-white/10 lg:pl-10">
+              <div class="space-y-5">
+                <div class="flex items-baseline justify-between gap-3">
+                  <h3 class="font-heading font-bold text-lg text-white">2. Necessidade do funil</h3>
+                  <span class="text-xs text-slate-400">Metas mensais</span>
                 </div>
 
-                <div class="bg-white rounded-2xl border border-gray-200 shadow-sm transition-all overflow-hidden flex flex-col justify-between opacity-80">
-                    <div class="p-6 space-y-4 relative">
-                        <span class="absolute right-4 top-4 bg-orange-100 text-brand-orange text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wide">Em Breve</span>
-                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                            <i data-lucide="dollar-sign" class="w-6 h-6"></i>
-                        </div>
-                        <span class="text-[11px] font-bold text-emerald-600 uppercase tracking-wider bg-emerald-50 px-2.5 py-1 rounded">Finanças</span>
-                        <h3 class="font-heading font-bold text-xl text-brand-navy">DRE Gerencial & Fluxo de Caixa Integrado</h3>
-                        <p class="text-xs text-gray-600 leading-relaxed">
-                            Controle de entradas, saídas, DRE simplificada, margem de contribuição e ponto de equilíbrio sem complicar a rotina.
-                        </p>
-                        <ul class="text-xs text-gray-500 space-y-2 pt-2">
-                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-emerald"></i> DRE Gerencial automática</li>
-                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-emerald"></i> Gráficos de resultado operacional</li>
-                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-emerald"></i> Alerta de contas a pagar/receber</li>
-                        </ul>
+                <div class="space-y-3">
+                  <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-xs sm:text-sm">
+                      <span class="text-slate-300">Visitantes / mês</span>
+                      <span id="out-visitantes" class="font-heading font-bold tabular-nums text-base text-white">8.000</span>
                     </div>
-                    <div class="p-6 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
-                        <div>
-                            <span class="text-xs text-gray-400 block">Lançamento</span>
-                            <span class="font-heading font-bold text-sm text-gray-500">Em Breve</span>
-                        </div>
-                        <button disabled class="bg-gray-300 text-gray-600 text-xs font-bold px-4 py-2.5 rounded-lg cursor-not-allowed">
-                            Indisponível
-                        </button>
+                    <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                      <div class="h-full rounded-full bg-sky-400 w-full"></div>
                     </div>
+                  </div>
+                  <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-xs sm:text-sm">
+                      <span class="text-slate-300">Leads necessários</span>
+                      <span id="out-leads" class="font-heading font-bold tabular-nums text-base text-white">400</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                      <div class="h-full rounded-full bg-indigo-400" style="width: 78%;"></div>
+                    </div>
+                  </div>
+                  <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-xs sm:text-sm">
+                      <span class="text-slate-300">Oportunidades (SQL)</span>
+                      <span id="out-opps" class="font-heading font-bold tabular-nums text-base text-white">80</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                      <div class="h-full rounded-full bg-teal-400" style="width: 56%;"></div>
+                    </div>
+                  </div>
+                  <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-xs sm:text-sm">
+                      <span class="font-bold text-[#26C983]">Clientes fechados</span>
+                      <span id="out-clientes" class="font-heading font-bold tabular-nums text-xl text-[#26C983]">20</span>
+                    </div>
+                    <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                      <div class="h-full rounded-full bg-[#26C983]" style="width: 36%;"></div>
+                    </div>
+                  </div>
                 </div>
 
-                <div class="bg-white rounded-2xl border border-gray-200 shadow-sm transition-all overflow-hidden flex flex-col justify-between opacity-80">
-                    <div class="p-6 space-y-4 relative">
-                        <span class="absolute right-4 top-4 bg-orange-100 text-brand-orange text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wide">Em Breve</span>
-                        <div class="w-12 h-12 rounded-xl bg-orange-50 text-brand-orange flex items-center justify-center">
-                            <i data-lucide="users" class="w-6 h-6"></i>
-                        </div>
-                        <span class="text-[11px] font-bold text-brand-orange uppercase tracking-wider bg-orange-50 px-2.5 py-1 rounded">Gestão de Pessoas</span>
-                        <h3 class="font-heading font-bold text-xl text-brand-navy">Painel de Indicadores de RH & Turnover</h3>
-                        <p class="text-xs text-gray-600 leading-relaxed">
-                            Acompanhe taxa de rotatividade (turnover), absenteísmo, custos por contratação e pesquisas de clima da equipe.
-                        </p>
-                        <ul class="text-xs text-gray-500 space-y-2 pt-2">
-                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-emerald"></i> Cálculo automático de Turnover</li>
-                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-emerald"></i> Visão executiva de headcount</li>
-                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-emerald"></i> Pronta para apresentações</li>
-                        </ul>
-                    </div>
-                    <div class="p-6 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
-                        <div>
-                            <span class="text-xs text-gray-400 block">Lançamento</span>
-                            <span class="font-heading font-bold text-sm text-gray-500">Em Breve</span>
-                        </div>
-                        <button disabled class="bg-gray-300 text-gray-600 text-xs font-bold px-4 py-2.5 rounded-lg cursor-not-allowed">
-                            Indisponível
-                        </button>
-                    </div>
+                <div class="grid grid-cols-2 gap-4 pt-4 border-t border-white/10">
+                  <div>
+                    <span class="text-xs text-slate-400 block">Meta de leads / dia</span>
+                    <span id="out-leads-dia" class="font-heading font-bold text-lg text-white tabular-nums">20 / dia</span>
+                  </div>
+                  <div>
+                    <span class="text-xs text-slate-400 block">Meta de leads / semana</span>
+                    <span id="out-leads-sem" class="font-heading font-bold text-lg text-white tabular-nums">100 / sem</span>
+                  </div>
                 </div>
+              </div>
 
+              <a
+                href="https://hotmart.com/pt-br/marketplace/produtos/planilha-de-gestao-de-vendas-otimize-seu-funil-e-alcance-suas-metas/F100803453E"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 bg-[#26C983] hover:bg-[#1eb072] text-[#081933] font-heading font-bold py-3.5 px-5 rounded-xl text-sm transition-colors whitespace-nowrap"
+              >
+                <i data-lucide="download" class="w-4 h-4"></i>
+                Baixar Planilha Completa de Funil
+              </a>
             </div>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- SOBRE O INSTRUTOR / AUTORIDADE -->
-    <section id="mentor" class="py-20 bg-white border-y border-gray-200">
+      <!-- PLANILHAS E APPS -->
+      <section id="planilhas" class="py-20 bg-slate-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                
-                <div class="lg:col-span-5 relative">
-                    <div class="relative rounded-2xl overflow-hidden shadow-2xl bg-brand-navy text-white p-2">
-                        <div class="bg-brand-navyDark rounded-xl p-6 sm:p-8 space-y-6 text-center">
-                            <div class="w-32 h-32 mx-auto rounded-full bg-gradient-to-tr from-brand-emerald to-teal-400 p-1 shadow-xl">
-                                <div class="w-full h-full bg-brand-navy rounded-full flex items-center justify-center overflow-hidden">
-                                    <i data-lucide="user-check" class="w-16 h-16 text-brand-emerald"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <h3 class="font-heading text-2xl font-bold text-white">André Mano</h3>
-                                <p class="text-xs text-brand-emerald font-semibold uppercase tracking-wider mt-1">Especialista em Dados & Processos</p>
-                            </div>
-                            <div class="pt-4 border-t border-white/10 text-xs text-gray-300 space-y-2 text-left">
-                                <div class="flex items-center gap-2">
-                                    <i data-lucide="graduation-cap" class="w-4 h-4 text-brand-emerald"></i>
-                                    <span>Graduado em Administração (UERJ)</span>
-                                </div>
-                                <div class="flex items-center gap-2">
-                                    <i data-lucide="award" class="w-4 h-4 text-brand-emerald"></i>
-                                    <span>MBA em Gestão Estratégica & Metodologias Ágeis</span>
-                                </div>
-                                <div class="flex items-center gap-2">
-                                    <i data-lucide="briefcase" class="w-4 h-4 text-brand-emerald"></i>
-                                    <span>+7 anos de Feegow (by Doctoralia)</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+          <div class="max-w-3xl mx-auto text-center space-y-3 mb-14">
+            <p class="text-xs font-semibold text-[#0D264C] tracking-wide">Produtos digitais</p>
+            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-[#0D264C]">
+              Planilhas e Apps
+            </h2>
+            <p class="text-slate-600 text-base leading-relaxed">
+              Planilhas, aplicativos e modelos prontos para acompanhar indicadores comerciais,
+              financeiros e operacionais sem a complexidade de sistemas caros.
+            </p>
+          </div>
 
-                <div class="lg:col-span-7 space-y-6">
-                    <span class="text-brand-emerald font-semibold text-sm uppercase tracking-widest bg-brand-emerald/10 px-3 py-1 rounded-full">Quem Vai Te Guiar</span>
-                    
-                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-brand-navy">
-                        Aprenda com quem lida com dados corporativos todos os dias
-                    </h2>
-
-                    <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
-                        Não perca tempo aprendendo Excel com teóricos que apenas decoraram manuais. O método da Hub Planilhas foi construído por quem está na linha de frente do mercado corporativo, gerenciando operações de alta performance e construindo indicadores reais.
-                    </p>
-
-                    <div class="space-y-4 pt-2">
-                        <div class="flex gap-4">
-                            <div class="w-10 h-10 rounded-xl bg-brand-navy/5 text-brand-navy flex items-center justify-center flex-shrink-0 font-bold">01</div>
-                            <div>
-                                <h4 class="font-bold text-brand-navy text-sm">Experiência Real de Mercado</h4>
-                                <p class="text-xs text-gray-500">Mais de uma década estruturando painéis de KPIs, dashboards de resultados e monitoramento de SLAs complexos.</p>
-                            </div>
-                        </div>
-
-                        <div class="flex gap-4">
-                            <div class="w-10 h-10 rounded-xl bg-brand-emerald/10 text-brand-emerald flex items-center justify-center flex-shrink-0 font-bold">02</div>
-                            <div>
-                                <h4 class="font-bold text-brand-navy text-sm">A Visão de Quem Contrata</h4>
-                                <p class="text-xs text-gray-500">Como líder de equipe, sei exatamente o que as empresas avaliam em testes práticos de Excel e dinâmicas de contratação.</p>
-                            </div>
-                        </div>
-
-                        <div class="flex gap-4">
-                            <div class="w-10 h-10 rounded-xl bg-orange-50 text-brand-orange flex items-center justify-center flex-shrink-0 font-bold">03</div>
-                            <div>
-                                <h4 class="font-bold text-brand-navy text-sm">Foco em Tomada de Decisão</h4>
-                                <p class="text-xs text-gray-500">O objetivo não é decorador fórmula, mas sim extrair clareza do caos de dados para apoiar gestores e diretores.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="p-4 rounded-xl bg-brand-navy/5 border-l-4 border-brand-navy text-xs text-gray-700 italic">
-                        "Decisões baseadas em achismo custam caro. O meu objetivo no Hub Planilhas é garantir que você domine o Excel essencial para se tornar o profissional analítico e seguro que o mercado disputa."
-                    </div>
-                </div>
-
-            </div>
+          <div id="produtos-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </div>
-    </section>
+      </section>
 
-    <!-- FAQ SECTION -->
-    <section id="faq" class="py-20 bg-gray-50">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <div class="text-center space-y-4 mb-14">
-                <span class="text-brand-navy font-semibold text-sm uppercase tracking-widest bg-gray-200 px-3 py-1 rounded-full">Tire Suas Dúvidas</span>
-                <h2 class="font-heading text-3xl font-extrabold text-brand-navy">Perguntas Frequentes (FAQ)</h2>
-            </div>
-
-            <div class="space-y-4" id="faq-accordion">
-                
-                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
-                    <button onclick="toggleFaq('faq-1')" class="w-full p-5 text-left font-heading font-bold text-sm sm:text-base text-brand-navy flex items-center justify-between hover:bg-gray-50 transition-colors">
-                        <span>1. Preciso ter o Excel pago instalado no meu computador?</span>
-                        <i data-lucide="chevron-down" id="faq-icon-1" class="w-5 h-5 text-gray-400 transition-transform"></i>
-                    </button>
-                    <div id="faq-1" class="hidden p-5 pt-0 text-xs sm:text-sm text-gray-600 border-t border-gray-100">
-                        Não. O nosso método foi desenhado para que você consiga executar absolutamente tudo utilizando o Excel Online (100% gratuito) integrado ao OneDrive ou Google Sheets. Você receberá o passo a passo para configurar seu acesso antes da primeira aula.
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
-                    <button onclick="toggleFaq('faq-2')" class="w-full p-5 text-left font-heading font-bold text-sm sm:text-base text-brand-navy flex items-center justify-between hover:bg-gray-50 transition-colors">
-                        <span>2. Nunca mexi no Excel. Este curso serve para mim?</span>
-                        <i data-lucide="chevron-down" id="faq-icon-2" class="w-5 h-5 text-gray-400 transition-transform"></i>
-                    </button>
-                    <div id="faq-2" class="hidden p-5 pt-0 text-xs sm:text-sm text-gray-600 border-t border-gray-100">
-                        Com certeza! Nós começamos do absoluto zero, ensinando como a ferramenta enxerga os dados. A grande diferença é que não perdemos tempo com teoria rasa ou tabelas de "lista de compras"; você aprenderá a lógica direto em cenários corporativos reais.
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
-                    <button onclick="toggleFaq('faq-4')" class="w-full p-5 text-left font-heading font-bold text-sm sm:text-base text-brand-navy flex items-center justify-between hover:bg-gray-50 transition-colors">
-                        <span>3. Eu utilizo computador Mac (Apple). Consigo acompanhar?</span>
-                        <i data-lucide="chevron-down" id="faq-icon-4" class="w-5 h-5 text-gray-400 transition-transform"></i>
-                    </button>
-                    <div id="faq-4" class="hidden p-5 pt-0 text-xs sm:text-sm text-gray-600 border-t border-gray-100">
-                        Sim. Como o foco do treinamento inclui o uso do Excel Online e Google Sheets diretamente pelo navegador, a interface, as fórmulas e os recursos funcionam exatamente da mesma forma no Windows ou no Mac.
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
-                    <button onclick="toggleFaq('faq-5')" class="w-full p-5 text-left font-heading font-bold text-sm sm:text-base text-brand-navy flex items-center justify-between hover:bg-gray-50 transition-colors">
-                        <span>4. Esse treinamento prepara para testes práticos de processos seletivos?</span>
-                        <i data-lucide="chevron-down" id="faq-icon-5" class="w-5 h-5 text-gray-400 transition-transform"></i>
-                    </button>
-                    <div id="faq-5" class="hidden p-5 pt-0 text-xs sm:text-sm text-gray-600 border-t border-gray-100">
-                        Totalmente. O conteúdo foi desenvolvido por quem lidera equipes e contrata profissionais. Os exercícios e dinâmicas são baseados em testes práticos reais aplicados por grandes empresas em seleções de analistas e gestores.
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER / FINAL CTA -->
-    <footer class="bg-brand-navyDark text-white pt-16 pb-12 border-t border-white/10">
+      <!-- O MENTOR -->
+      <section id="mentor" class="py-20 bg-white border-y border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-white/10">
-                
-                <div class="md:col-span-5 space-y-4">
-                    <div class="flex items-center gap-3">
-                        <img src="http://www.hubplanilhas.com.br/imagens/LogoHubPlanilhas.png" alt="Hub Planilhas" class="h-8 w-auto object-contain" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'130\' height=\'30\'><text x=\'0\' y=\'20\' fill=\'%2326C983\' font-family=\'Montserrat\' font-size=\'16\' font-weight=\'bold\'>HUB PLANILHAS</text></svg>';">
-                    </div>
-                    <p class="text-xs text-gray-400 max-w-sm leading-relaxed">
-                        O centro de referência para empreendedores e profissionais. Ferramentas de gestão prontas, modelos em Excel/Sheets e cursos corporativos focados em clareza e resultados.
-                    </p>
-                </div>
-
-                <div class="md:col-span-3 space-y-3">
-                    <h4 class="font-heading font-bold text-sm text-white">Navegação</h4>
-                    <ul class="text-xs text-gray-400 space-y-2">
-                        <li><a href="#cursos" class="hover:text-brand-emerald">Curso de Excel Módulo 1</a></li>
-                        <li><a href="#planilhas" class="hover:text-brand-emerald">Planilhas Comerciais & DRE</a></li>
-                        <li><a href="#calculadora" class="hover:text-brand-emerald">Calculadora de Funil</a></li>
-                        <li><a href="#mentor" class="hover:text-brand-emerald">Sobre o Instrutor</a></li>
-                    </ul>
-                </div>
-
-                <div class="md:col-span-4 space-y-3">
-                    <h4 class="font-heading font-bold text-sm text-white">Informações Úteis</h4>
-                    <p class="text-xs text-gray-400">Plataforma oficial de conteúdos práticos de gestão e cursos em Excel e Google Sheets para o mercado corporativo.</p>
-                </div>
-
-            </div>
-
-            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
-                <p>© 2026 Hub Planilhas. Todos os direitos reservados.</p>
-                <div class="flex items-center gap-6">
-                    <a href="#" class="hover:text-gray-400">Termos de Uso</a>
-                    <a href="#" class="hover:text-gray-400">Política de Privacidade</a>
-                </div>
-            </div>
+          <div id="mentor-container" class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"></div>
         </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="py-20 bg-slate-50">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center space-y-2 mb-12">
+            <p class="text-xs font-semibold text-slate-500 tracking-wide">Tire suas dúvidas</p>
+            <h2 class="font-heading text-3xl font-extrabold text-[#0D264C]">Perguntas Frequentes</h2>
+          </div>
+
+          <div id="faq-container" class="space-y-3"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#081933] text-white pt-14 pb-10 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
+          <div class="md:col-span-5 space-y-4">
+            <img
+              src="https://www.hubplanilhas.com.br/imagens/LogoHubPlanilhas.png"
+              alt="Hub Planilhas"
+              referrerpolicy="no-referrer"
+              class="h-8 w-auto object-contain"
+              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+            />
+            <span class="hidden font-heading font-extrabold tracking-tight text-white text-base">
+              Hub <span class="text-[#26C983]">Planilhas</span>
+            </span>
+            <p class="text-xs sm:text-sm text-slate-400 max-w-sm leading-relaxed">
+              O centro de referência para empreendedores e profissionais. Ferramentas de gestão
+              prontas, modelos em Excel e Sheets e cursos corporativos focados em clareza.
+            </p>
+          </div>
+
+          <div class="md:col-span-3 space-y-3">
+            <h4 class="font-heading font-bold text-sm text-white">Navegação</h4>
+            <ul class="text-xs sm:text-sm text-slate-400 space-y-2">
+              <li><a href="modulo1.html" class="hover:text-[#26C983] transition-colors">Curso Excel Módulo 1</a></li>
+              <li><a href="webcheckoutmod1.html" class="hover:text-[#26C983] transition-colors">Checkout Módulo 1</a></li>
+              <li><a href="#planilhas" class="hover:text-[#26C983] transition-colors">Planilhas e Apps</a></li>
+              <li><a href="#calculadora" class="hover:text-[#26C983] transition-colors">Calculadora de Funil</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-4 space-y-3">
+            <h4 class="font-heading font-bold text-sm text-white">Informações Úteis</h4>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Plataforma oficial de conteúdos práticos de gestão e cursos em Excel e Google
+              Sheets para o mercado corporativo.
+            </p>
+            <a
+              href="mailto:suporte@hubplanilhas.com.br"
+              class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#26C983] hover:text-white transition-colors"
+            >
+              suporte@hubplanilhas.com.br
+            </a>
+          </div>
+        </div>
+
+        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+          <p>© 2026 Hub Planilhas. Todos os direitos reservados.</p>
+          <div class="flex items-center gap-6">
+            <button type="button" data-legal="termos" class="legal-open-btn hover:text-white transition-colors">Termos de Uso</button>
+            <button type="button" data-legal="privacidade" class="legal-open-btn hover:text-white transition-colors">Política de Privacidade</button>
+          </div>
+        </div>
+      </div>
     </footer>
+  </div>
 
-    <!-- JAVASCRIPT FOR INTERACTIVITY -->
-    <script>
-        // Initialize Lucide Icons
-        lucide.createIcons();
+  <!-- MODAL LEGAL (TERMOS / PRIVACIDADE) -->
+  <div
+    id="legal-modal"
+    class="hidden fixed inset-0 z-[100] bg-[#081933]/70 backdrop-blur-sm flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="legal-modal-title"
+  >
+    <div id="legal-modal-card" class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 max-h-[85vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-100">
+        <h3 id="legal-modal-title" class="font-heading font-bold text-lg text-[#0D264C]"></h3>
+        <button id="legal-modal-close" type="button" aria-label="Fechar janela" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="legal-modal-body" class="mt-4 space-y-3 text-sm text-slate-600 leading-relaxed"></div>
+      <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+        <button id="legal-modal-ok" type="button" class="px-5 py-2.5 rounded-lg bg-[#0D264C] hover:bg-[#081933] text-white text-sm font-semibold transition-colors whitespace-nowrap">
+          Entendi
+        </button>
+      </div>
+    </div>
+  </div>
 
-        // Mobile Menu Toggle
-        const mobileBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
+  <script>
+    (function () {
+      'use strict';
 
-        mobileBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
+      // Endpoint público do Google Sheets (cursos e produtos)
+      const SHEETS_API_URL =
+        'https://script.google.com/macros/s/AKfycbxHZlVMAaUQ0j0bOI1MzOW4bhkEsaK3Z9vba9RwaNSNTYTq_fjOpaqh0yb7nX7PNpJN/exec';
 
-        // FAQ Accordion Toggle
-        function toggleFaq(id) {
-            const el = document.getElementById(id);
-            const icon = document.getElementById('faq-icon-' + id.split('-')[1]);
-            
-            if (el.classList.contains('hidden')) {
-                el.classList.remove('hidden');
-                icon.style.transform = 'rotate(180deg)';
-            } else {
-                el.classList.add('hidden');
-                icon.style.transform = 'rotate(0deg)';
-            }
-        }
+      const FUNNEL_HOTMART_URL =
+        'https://hotmart.com/pt-br/marketplace/produtos/planilha-de-gestao-de-vendas-otimize-seu-funil-e-alcance-suas-metas/F100803453E';
 
-        // Funnel Calculator Logic
-        function calcularFunil() {
-            const metaInput = document.getElementById('input-meta');
-            const ticketInput = document.getElementById('input-ticket');
-            const txVisLeadInput = document.getElementById('tx-vis-lead');
-            const txLeadOppInput = document.getElementById('tx-lead-opp');
-            const txOppCliInput = document.getElementById('tx-opp-cli');
+      // Para atualizar foto/bio do mentor manualmente no site estático, edite os campos abaixo
+      const MENTOR_DATA = {
+        nome: 'André Mano',
+        cargo: 'Especialista em Dados e Processos',
+        fotoUrl: '', // Ex.: 'https://www.hubplanilhas.com.br/imagens/andre-mano.jpg'
+        credenciais: [
+          { tipo: 'graduacao', texto: 'Graduado em Administração (UERJ)' },
+          { tipo: 'certificacao', texto: 'MBA em Gestão Estratégica & Metodologias Ágeis' },
+          { tipo: 'experiencia', texto: '+7 anos de Feegow (by Doctoralia)' },
+        ],
+        kicker: 'Quem vai te guiar',
+        titulo: 'Aprenda com quem lida com dados corporativos todos os dias',
+        descricao:
+          'O método da Hub Planilhas foi construído por quem está na linha de frente do mercado corporativo, gerenciando operações de alta performance e construindo indicadores reais.',
+        pilares: [
+          {
+            titulo: 'Experiência Real de Mercado',
+            desc: 'Mais de uma década estruturando painéis de KPIs, dashboards de resultados e monitoramento de SLAs complexos.',
+          },
+          {
+            titulo: 'A Visão de Quem Contrata',
+            desc: 'Como líder de equipe, sei exatamente o que as empresas avaliam em testes práticos de Excel e dinâmicas de contratação.',
+          },
+          {
+            titulo: 'Foco em Tomada de Decisão',
+            desc: 'O objetivo não é decorar fórmula, mas extrair clareza do caos de dados para apoiar gestores e diretores.',
+          },
+        ],
+        citacao:
+          'Decisões baseadas em achismo custam caro. O meu objetivo na Hub Planilhas é garantir que você domine o Excel essencial para se tornar o profissional analítico e seguro que o mercado disputa.',
+      };
 
-            if (!metaInput || !ticketInput || !txVisLeadInput || !txLeadOppInput || !txOppCliInput) {
-                return;
-            }
-
-            const meta = parseFloat(metaInput.value) || 0;
-            const ticket = parseFloat(ticketInput.value) || 1;
-            
-            const txVisLead = (parseFloat(txVisLeadInput.value) || 1) / 100;
-            const txLeadOpp = (parseFloat(txLeadOppInput.value) || 1) / 100;
-            const txOppCli = (parseFloat(txOppCliInput.value) || 1) / 100;
-
-            const clientesReq = Math.ceil(meta / ticket);
-            const clientesReqEl = document.getElementById('calc-clientes-req');
-            if (clientesReqEl) {
-                clientesReqEl.value = clientesReq;
-            }
-
-            const oppsReq = Math.ceil(clientesReq / txOppCli);
-            const leadsReq = Math.ceil(oppsReq / txLeadOpp);
-            const visReq = Math.ceil(leadsReq / txVisLead);
-
-            const resClientes = document.getElementById('res-clientes');
-            if (resClientes) resClientes.innerText = clientesReq.toLocaleString('pt-PT');
-
-            const resOpps = document.getElementById('res-opps');
-            if (resOpps) resOpps.innerText = oppsReq.toLocaleString('pt-PT');
-
-            const resLeads = document.getElementById('res-leads');
-            if (resLeads) resLeads.innerText = leadsReq.toLocaleString('pt-PT');
-
-            const resVis = document.getElementById('res-vis');
-            if (resVis) resVis.innerText = visReq.toLocaleString('pt-PT');
-
-            const leadDia = Math.ceil(leadsReq / 20);
-            const leadSem = Math.ceil(leadsReq / 4);
-
-            const resLeadDia = document.getElementById('res-lead-dia');
-            if (resLeadDia) resLeadDia.innerText = leadDia.toLocaleString('pt-PT') + ' / dia';
-
-            const resLeadSem = document.getElementById('res-lead-sem');
-            if (resLeadSem) resLeadSem.innerText = leadSem.toLocaleString('pt-PT') + ' / sem';
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            calcularFunil();
-            carregarDadosCursos();
-        });
-
-        function downloadPlanilhaFunil() {
-            alert('A planilha gratuita de Funil de Vendas foi iniciada! Caso o download não comece em instantes, fale conosco no site.');
-        }
-
-        function formatarDataBR(dataString) {
-            if (!dataString) return '';
-            try {
-                const dataObj = new Date(dataString);
-                // Verifica se a data é válida
-                if (!isNaN(dataObj.getTime())) {
-                    const dia = String(dataObj.getDate()).padStart(2, '0');
-                    const mes = String(dataObj.getMonth() + 1).padStart(2, '0');
-                    const ano = dataObj.getFullYear();
-                    return `${dia}/${mes}/${ano}`;
-                }
-            } catch (e) {
-                console.error("Erro ao formatar a data:", e);
-            }
-            // Retorna o original se der erro ou já estiver formatado
-            return dataString;
-        }
-
-        // =========================================================================
-        // CONFIGURAÇÃO DOS CURSOS E INTEGRAÇÃO GOOGLE SHEETS API
-        // =========================================================================
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxHZlVMAaUQ0j0bOI1MzOW4bhkEsaK3Z9vba9RwaNSNTYTq_fjOpaqh0yb7nX7PNpJN/exec'; 
-
-        const cursosBase = [
+      const CURSOS_BASE = [
+        {
+          id: 'MODULO1',
+          modulo: 'MÓDULO 1',
+          titulo: 'Produtividade Essencial e Lógica de Dados para Negócios',
+          descricao:
+            'O ponto de partida ideal para quem quer sair do zero e dominar a construção de relatórios funcionais e limpos sem perder horas limpando dados manualmente.',
+          data: '',
+          diaSemana: '',
+          horario: '19h às 20h',
+          duracao: '8 encontros ao vivo',
+          urlCronograma: 'modulo1.html',
+          urlCheckout: 'webcheckoutmod1.html',
+          status: 'Inscrições Abertas',
+          pilares: [
             {
-                modulo: 'MÓDULO 1',
-                badge: '100% Ao Vivo via Google Meet',
-                titulo: 'Produtividade Essencial e Lógica de Dados para Negócios',
-                descricao: 'O ponto de partida ideal para quem quer sair do zero e dominar a construção de relatórios funcionais e limpos sem perder horas limpando dados manualmente.',
-                // Nenhuma data fixa aqui, sempre lido da planilha
-                data: '', diaSemana: '', horario: '', duracao: '', cronogramaUrl: '', url: '', status: '',
-                pilares: [
-                    { num: '1', titulo: 'Navegação & Limpeza', desc: 'Técnicas para saltar e selecionar blocos massivos de dados em um segundo.' },
-                    { num: '2', titulo: 'Organização de Textos e Dados', desc: 'Padronize e estruture informações brutas, eliminando erros operacionais.' },
-                    { num: '3', titulo: 'Relatórios Funcionais', desc: 'Dê clareza visual aos seus dados com gráficos essenciais desde o início.' }
-                ],
-                precoDe: 'R$ 347,00',
-                precoPor: 'R$ 179,90',
-                parcelas: '4x de R$ 49,90'
+              num: '1',
+              titulo: 'Navegação & Limpeza',
+              desc: 'Técnicas para saltar e selecionar blocos massivos de dados em um segundo.',
             },
             {
-                modulo: 'MÓDULO 2',
-                badge: 'EM BREVE',
-                titulo: 'Automação Analítica & Dashboards Gerenciais',
-                descricao: 'Voltado para quem já domina os fundamentos e quer aprender PROCX, ÍNDICE+CORRESP, cruzamento de dados, SE aninhado e dashboards interativos.',
-                // Nenhuma data fixa aqui, sempre lido da planilha
-                data: '', diaSemana: '', horario: '', duracao: '', cronogramaUrl: '', url: '', status: '',
-                pilares: [],
-                precoDe: '',
-                precoPor: '',
-                parcelas: ''
+              num: '2',
+              titulo: 'Organização de Textos e Dados',
+              desc: 'Padronize e estruture informações brutas, eliminando erros operacionais.',
+            },
+            {
+              num: '3',
+              titulo: 'Relatórios Funcionais',
+              desc: 'Dê clareza visual aos seus dados com gráficos essenciais desde o início.',
+            },
+          ],
+          precoDe: 'R$ 347,00',
+          precoPor: 'R$ 179,90',
+          parcelas: '4x de R$ 49,90',
+        },
+        {
+          id: 'MODULO2',
+          modulo: 'MÓDULO 2',
+          titulo: 'Automação Analítica & Dashboards Gerenciais',
+          descricao:
+            'Voltado para quem já domina os fundamentos e quer aprender PROCX, ÍNDICE+CORRESP, cruzamento de dados, SE aninhado e dashboards interativos.',
+          data: '',
+          diaSemana: '',
+          horario: '',
+          duracao: '',
+          urlCronograma: '',
+          urlCheckout: '',
+          status: 'Em Breve',
+          pilares: [],
+        },
+      ];
+
+      const PRODUTOS_BASE = [
+        {
+          id: 'prod-funil-vendas',
+          nome: 'Planilha de Funil de Vendas & Previsibilidade',
+          tipo: 'Planilha',
+          categoria: 'Gestão Comercial',
+          descricao:
+            'Calcule automaticamente quantas conversões precisa por etapa, identifique gargalos e preveja seu faturamento mensal com base em histórico.',
+          preco: '49,90',
+          url: FUNNEL_HOTMART_URL,
+          disponivel: true,
+        },
+        {
+          id: 'prod-dre-fluxo',
+          nome: 'DRE Gerencial & Fluxo de Caixa Integrado',
+          tipo: 'Planilha',
+          categoria: 'Finanças',
+          descricao:
+            'Controle de entradas, saídas, DRE simplificada, margem de contribuição e ponto de equilíbrio sem complicar a rotina.',
+          preco: '',
+          url: '',
+          disponivel: false,
+        },
+        {
+          id: 'prod-rh-turnover',
+          nome: 'Painel de Indicadores de RH & Turnover',
+          tipo: 'Planilha',
+          categoria: 'Gestão de Pessoas',
+          descricao:
+            'Acompanhe taxa de rotatividade (turnover), absenteísmo, custos por contratação e pesquisas de clima da equipe.',
+          preco: '',
+          url: '',
+          disponivel: false,
+        },
+      ];
+
+      const FAQ_ITEMS = [
+        {
+          id: 'faq-1',
+          question: '1. Preciso ter o Excel pago instalado no meu computador?',
+          answer:
+            'Não. O nosso método foi desenhado para que você consiga executar absolutamente tudo utilizando o Excel Online (100% gratuito) integrado ao OneDrive ou Google Sheets. Você receberá o passo a passo para configurar seu acesso antes da primeira aula.',
+        },
+        {
+          id: 'faq-2',
+          question: '2. Nunca mexi no Excel. Este curso serve para mim?',
+          answer:
+            'Com certeza! Nós começamos do absoluto zero, ensinando como a ferramenta enxerga os dados. A grande diferença é que não perdemos tempo com teoria rasa ou tabelas de "lista de compras"; você aprenderá a lógica direto em cenários corporativos reais.',
+        },
+        {
+          id: 'faq-3',
+          question: '3. Eu utilizo computador Mac (Apple). Consigo acompanhar?',
+          answer:
+            'Sim. Como o foco do treinamento inclui o uso do Excel Online e Google Sheets diretamente pelo navegador, a interface, as fórmulas e os recursos funcionam exatamente da mesma forma no Windows ou no Mac.',
+        },
+        {
+          id: 'faq-4',
+          question: '4. Esse treinamento prepara para testes práticos de processos seletivos?',
+          answer:
+            'Totalmente. O conteúdo foi desenvolvido por quem lidera equipes e contrata profissionais. Os exercícios e dinâmicas são baseados em testes práticos reais aplicados por grandes empresas em seleções de analistas e gestores.',
+        },
+      ];
+
+      const PREVIEW_REGIONS = [
+        { regiao: 'Sudeste', contratos: 1420, faturamento: 84500, ok: true },
+        { regiao: 'Sul', contratos: 890, faturamento: 52100, ok: true },
+        { regiao: 'Nordeste', contratos: 650, faturamento: 41200, ok: false },
+      ];
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      function icon(name, className) {
+        const i = document.createElement('i');
+        i.setAttribute('data-lucide', name);
+        if (className) i.className = className;
+        return i;
+      }
+
+      function refreshIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      function safeHref(url) {
+        if (!url || typeof url !== 'string') return null;
+        const trimmed = url.trim();
+        if (!trimmed) return null;
+        if (trimmed.startsWith('#')) return trimmed;
+        if (/^[a-zA-Z0-9._/-]+\.html(\?.*|#.*)?$/.test(trimmed)) return trimmed;
+        try {
+          const parsed = new URL(trimmed);
+          if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+            return parsed.toString();
+          }
+          return null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function formatCurrencyBRL(value) {
+        if (!value) return '';
+        const t = String(value).trim();
+        if (!t) return '';
+        if (t.startsWith('R$')) return t;
+        const normalized = t.indexOf(',') !== -1 ? t.replace(/\./g, '').replace(',', '.') : t;
+        const num = Number(normalized);
+        if (isFinite(num) && /^-?\d+(?:[.,]\d+)?$/.test(t.replace(/\./g, ''))) {
+          return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(num);
+        }
+        return 'R$ ' + t;
+      }
+
+      function formatarDataBR(dataString) {
+        if (!dataString) return '';
+        const t = String(dataString).trim();
+        if (/^\d{2}\/\d{2}\/\d{4}$/.test(t)) return t;
+        const parsed = new Date(t);
+        if (!isNaN(parsed.getTime())) {
+          const adj = new Date(parsed.getTime() + parsed.getTimezoneOffset() * 60000);
+          const dia = String(adj.getDate()).padStart(2, '0');
+          const mes = String(adj.getMonth() + 1).padStart(2, '0');
+          return dia + '/' + mes + '/' + adj.getFullYear();
+        }
+        return t;
+      }
+
+      function formatMoneyInt(num) {
+        return num.toLocaleString('pt-BR', {
+          style: 'currency',
+          currency: 'BRL',
+          maximumFractionDigits: 0,
+        });
+      }
+
+      // 1. Mobile Menu
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('mobile-menu-icon-open');
+      const iconClose = document.getElementById('mobile-menu-icon-close');
+      function setMobileMenu(open) {
+        mobileMenu.classList.toggle('hidden', !open);
+        iconOpen.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      }
+      menuBtn.addEventListener('click', function () {
+        setMobileMenu(mobileMenu.classList.contains('hidden'));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMobileMenu(false);
+        });
+      });
+
+      // 2. Hero Spreadsheet Preview
+      function renderPreview(region) {
+        const rows = region === 'Todas'
+          ? PREVIEW_REGIONS
+          : PREVIEW_REGIONS.filter(function (r) { return r.regiao === region; });
+        const totalFat = rows.reduce(function (acc, r) { return acc + r.faturamento; }, 0);
+        const totalContratos = rows.reduce(function (acc, r) { return acc + r.contratos; }, 0);
+
+        document.getElementById('preview-fat').textContent = formatMoneyInt(totalFat);
+        document.getElementById('preview-contratos').textContent =
+          totalContratos.toLocaleString('pt-BR') + ' contratos ativos';
+        document.getElementById('preview-sla').textContent = region === 'Nordeste' ? '92,1%' : '98,4%';
+
+        const container = document.getElementById('preview-rows');
+        container.innerHTML = '';
+        rows.forEach(function (row, idx) {
+          const rEl = el(
+            'div',
+            'px-3 py-2.5 grid grid-cols-12 gap-2 items-center' +
+              (idx < rows.length - 1 ? ' border-b border-white/5' : '')
+          );
+          rEl.appendChild(el('span', 'col-span-3 text-white font-medium', row.regiao));
+          rEl.appendChild(el('span', 'col-span-3 text-right text-slate-300 tabular-nums', row.contratos.toLocaleString('pt-BR')));
+          rEl.appendChild(el('span', 'col-span-3 text-right text-slate-300 tabular-nums', formatMoneyInt(row.faturamento)));
+          rEl.appendChild(
+            el(
+              'span',
+              'col-span-3 text-right font-medium ' + (row.ok ? 'text-[#26C983]' : 'text-[#FF9012]'),
+              row.ok ? 'No prazo' : 'Atenção'
+            )
+          );
+          container.appendChild(rEl);
+        });
+
+        document.querySelectorAll('.preview-tab').forEach(function (btn) {
+          const active = btn.getAttribute('data-region') === region;
+          btn.className =
+            'preview-tab px-2 py-1 text-[11px] font-medium rounded-md transition-colors whitespace-nowrap ' +
+            (active ? 'bg-[#26C983] text-[#081933]' : 'text-slate-300 hover:text-white');
+        });
+      }
+      document.querySelectorAll('.preview-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderPreview(btn.getAttribute('data-region') || 'Todas');
+        });
+      });
+      renderPreview('Todas');
+
+      // 3. Render Cursos
+      function renderCursos(cursos) {
+        const container = document.getElementById('cursos-container');
+        container.innerHTML = '';
+
+        cursos.forEach(function (curso) {
+          const isOpen = curso.status === 'Inscrições Abertas';
+          const isModulo1 = (curso.modulo || '').toUpperCase().indexOf('MÓDULO 1') !== -1;
+          const cronogramaHref =
+            safeHref(curso.urlCronograma) || (isModulo1 ? 'modulo1.html' : null);
+          const checkoutHref =
+            safeHref(curso.urlCheckout) || (isModulo1 ? 'webcheckoutmod1.html' : null);
+
+          if (isOpen) {
+            const article = el(
+              'article',
+              'rounded-2xl border border-slate-200 overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12'
+            );
+
+            const left = el('div', 'lg:col-span-8 p-6 sm:p-8 lg:p-10 bg-white flex flex-col justify-between gap-8');
+            const top = el('div', 'space-y-5');
+
+            const meta = el('div', 'flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-slate-600');
+            meta.appendChild(el('span', 'font-heading font-bold text-[#0D264C]', curso.modulo));
+            meta.appendChild(el('span', '', '·'));
+            const liveSpan = el('span', 'inline-flex items-center gap-1 text-[#188c5b]');
+            liveSpan.appendChild(icon('video', 'w-3.5 h-3.5'));
+            liveSpan.appendChild(document.createTextNode('100% ao vivo via Google Meet'));
+            meta.appendChild(liveSpan);
+            meta.appendChild(el('span', '', '·'));
+            const capSpan = el('span', 'inline-flex items-center gap-1');
+            capSpan.appendChild(icon('users', 'w-3.5 h-3.5'));
+            capSpan.appendChild(document.createTextNode('Máximo 10 alunos'));
+            meta.appendChild(capSpan);
+            top.appendChild(meta);
+
+            top.appendChild(el('h3', 'font-heading text-2xl sm:text-3xl font-bold text-[#0D264C] leading-snug', curso.titulo));
+            top.appendChild(el('p', 'text-slate-600 text-sm sm:text-base leading-relaxed', curso.descricao));
+
+            if (Array.isArray(curso.pilares) && curso.pilares.length > 0) {
+              const pGrid = el('div', 'grid grid-cols-1 sm:grid-cols-3 gap-6 pt-2');
+              curso.pilares.forEach(function (p) {
+                const pItem = el('div', 'space-y-1.5 border-t border-slate-200 pt-4');
+                pItem.appendChild(el('span', 'font-mono text-xs font-semibold text-[#188c5b] tabular-nums', '0' + p.num + '.'));
+                pItem.appendChild(el('h4', 'font-heading font-bold text-sm text-[#0D264C]', p.titulo));
+                pItem.appendChild(el('p', 'text-xs text-slate-600 leading-relaxed', p.desc));
+                pGrid.appendChild(pItem);
+              });
+              top.appendChild(pGrid);
             }
-        ];
 
-        async function carregarDadosCursos() {
-            let cursosData = [...cursosBase];
-
-            try {
-                const response = await fetch(`${SCRIPT_URL}?action=listarCursos`);
-                const json = await response.json();
-
-                if (json.status === "success") {
-                    const cursosApi = json.data;
-                    
-                    cursosApi.forEach(cursoApi => {
-                        const item = cursosData.find(c => c.modulo.toLowerCase() === cursoApi.modulo.toLowerCase() || cursoApi.modulo.toLowerCase().includes(c.modulo.toLowerCase()));
-                        
-                        if (item) {
-                            item.status = cursoApi.status;
-                            item.data = formatarDataBR(cursoApi.data);
-                            item.diaSemana = cursoApi.diaSemana || '';
-                            item.horario = cursoApi.horario || '';
-                            item.duracao = cursoApi.duracao || '';
-                            item.cronogramaUrl = cursoApi.urlCronograma || '';
-                            item.url = cursoApi.urlCheckout || '';
-                            if (cursoApi.titulo) item.titulo = cursoApi.titulo;
-                        }
-                    });
-                } else {
-                    console.error("Erro retornado pela API:", json.message);
-                }
-            } catch (e) {
-                console.error('Falha na comunicação com a API do Google Sheets.', e);
+            if (cronogramaHref) {
+              const linkWrap = el('div', 'pt-1');
+              const a = el(
+                'a',
+                'inline-flex items-center gap-2 text-sm font-heading font-semibold text-[#0D264C] hover:text-[#188c5b] underline underline-offset-4 decoration-slate-300 hover:decoration-[#26C983] transition-colors'
+              );
+              a.href = cronogramaHref;
+              a.appendChild(icon('list-ordered', 'w-4 h-4 text-[#26C983]'));
+              a.appendChild(document.createTextNode('Veja o cronograma completo das 8 aulas'));
+              linkWrap.appendChild(a);
+              top.appendChild(linkWrap);
             }
 
-            renderizarCardsCursos(cursosData);
+            left.appendChild(top);
+
+            const schedule = el('div', 'flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-600 pt-5 border-t border-slate-100');
+            if (curso.data) {
+              const sp = el('span', 'inline-flex items-center gap-1.5');
+              sp.appendChild(icon('calendar', 'w-4 h-4 text-[#26C983]'));
+              const strong = el('strong', '', 'Próxima turma: ');
+              sp.appendChild(strong);
+              sp.appendChild(document.createTextNode(curso.data + (curso.diaSemana ? ' (' + curso.diaSemana + ')' : '')));
+              schedule.appendChild(sp);
+            }
+            if (curso.horario) {
+              const sp = el('span', 'inline-flex items-center gap-1.5');
+              sp.appendChild(icon('clock', 'w-4 h-4 text-[#26C983]'));
+              sp.appendChild(el('strong', '', 'Horário: '));
+              sp.appendChild(document.createTextNode(curso.horario));
+              schedule.appendChild(sp);
+            }
+            if (curso.duracao) {
+              const sp = el('span', 'inline-flex items-center gap-1.5');
+              sp.appendChild(icon('book-open', 'w-4 h-4 text-[#26C983]'));
+              sp.appendChild(el('strong', '', 'Duração: '));
+              sp.appendChild(document.createTextNode(curso.duracao));
+              schedule.appendChild(sp);
+            }
+            left.appendChild(schedule);
+
+            const right = el('div', 'lg:col-span-4 bg-[#0D264C] text-white p-6 sm:p-8 flex flex-col justify-between gap-6');
+            const rightTop = el('div', 'space-y-6');
+            const priceBox = el('div');
+            priceBox.appendChild(el('span', 'text-xs text-slate-300 block', 'Condição de lançamento'));
+            const priceRow = el('div', 'flex items-baseline gap-2.5 mt-1');
+            priceRow.appendChild(el('span', 'text-slate-400 line-through text-sm tabular-nums', curso.precoDe || 'R$ 347,00'));
+            priceRow.appendChild(el('span', 'font-heading text-3xl font-extrabold text-[#26C983] tabular-nums', curso.precoPor || 'R$ 179,90'));
+            priceBox.appendChild(priceRow);
+            const parcelP = el('p', 'text-xs text-slate-300 mt-1');
+            parcelP.appendChild(document.createTextNode('ou em até '));
+            parcelP.appendChild(el('strong', 'text-white tabular-nums', curso.parcelas || '4x de R$ 49,90'));
+            parcelP.appendChild(document.createTextNode(' no cartão'));
+            priceBox.appendChild(parcelP);
+            rightTop.appendChild(priceBox);
+
+            const ul = el('ul', 'space-y-2.5 text-sm text-slate-200');
+            ['Aulas 100% ao vivo', 'Estudos de caso reais a cada aula', 'Suporte individual nas suas planilhas'].forEach(function (txt) {
+              const li = el('li', 'flex items-center gap-2.5');
+              li.appendChild(icon('check', 'w-4 h-4 text-[#26C983] shrink-0'));
+              li.appendChild(document.createTextNode(txt));
+              ul.appendChild(li);
+            });
+            rightTop.appendChild(ul);
+
+            const guarantee = el('div', 'flex items-center gap-2 text-xs text-emerald-300 pt-3 border-t border-white/10');
+            guarantee.appendChild(icon('shield-check', 'w-4 h-4 shrink-0'));
+            guarantee.appendChild(el('span', '', 'Garantia de aprendizado'));
+            rightTop.appendChild(guarantee);
+            right.appendChild(rightTop);
+
+            const ctaWrap = el('div', 'space-y-2.5');
+            const cta = el(
+              'a',
+              'w-full inline-flex items-center justify-center gap-2 bg-[#26C983] hover:bg-[#1eb072] text-[#081933] font-heading font-bold py-3.5 px-5 rounded-xl transition-colors whitespace-nowrap'
+            );
+            cta.href = checkoutHref || 'webcheckoutmod1.html';
+            cta.appendChild(document.createTextNode('Garantir Minha Vaga'));
+            cta.appendChild(icon('arrow-right', 'w-4 h-4'));
+            ctaWrap.appendChild(cta);
+            ctaWrap.appendChild(el('p', 'text-[11px] text-center text-slate-300', 'Restam poucas vagas para esta turma.'));
+            right.appendChild(ctaWrap);
+
+            article.appendChild(left);
+            article.appendChild(right);
+            container.appendChild(article);
+          } else {
+            const card = el(
+              'article',
+              'bg-slate-50 rounded-2xl border border-slate-200 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6'
+            );
+            const info = el('div', 'space-y-2 max-w-2xl');
+            const m = el('div', 'flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500');
+            m.appendChild(el('span', 'font-heading font-bold text-[#0D264C]', curso.modulo));
+            m.appendChild(el('span', '', '·'));
+            m.appendChild(el('span', 'text-[#c96d00] font-semibold', curso.status || 'Em breve'));
+            info.appendChild(m);
+            info.appendChild(el('h3', 'font-heading font-bold text-xl text-[#0D264C]', curso.titulo));
+            info.appendChild(el('p', 'text-sm text-slate-600 leading-relaxed', curso.descricao));
+
+            if (curso.diaSemana || curso.horario || curso.duracao) {
+              const s = el('div', 'flex flex-wrap items-center gap-4 text-xs text-slate-500 pt-1');
+              if (curso.diaSemana) s.appendChild(el('span', '', curso.diaSemana));
+              if (curso.horario) s.appendChild(el('span', '', curso.horario));
+              if (curso.duracao) s.appendChild(el('span', '', curso.duracao));
+              info.appendChild(s);
+            }
+            card.appendChild(info);
+
+            const waitlistHref = safeHref(curso.urlCheckout);
+            if (waitlistHref) {
+              const btn = el(
+                'a',
+                'inline-flex items-center justify-center gap-2 bg-[#0D264C] hover:bg-[#081933] text-white font-semibold text-sm px-5 py-3 rounded-xl transition-colors whitespace-nowrap shrink-0'
+              );
+              btn.href = waitlistHref;
+              btn.target = '_blank';
+              btn.rel = 'noopener noreferrer';
+              btn.appendChild(icon('message-circle', 'w-4 h-4 text-[#26C983]'));
+              btn.appendChild(document.createTextNode('Entrar na Lista de Espera'));
+              card.appendChild(btn);
+            } else {
+              card.appendChild(
+                el(
+                  'span',
+                  'inline-flex items-center justify-center text-sm font-semibold text-slate-500 px-5 py-3 rounded-xl border border-slate-300 whitespace-nowrap shrink-0',
+                  'Abertura em breve'
+                )
+              );
+            }
+            container.appendChild(card);
+          }
+        });
+
+        refreshIcons();
+      }
+
+      // 4. Render Produtos (Planilhas e Apps)
+      function renderProdutos(produtos) {
+        const container = document.getElementById('produtos-container');
+        container.innerHTML = '';
+
+        produtos.forEach(function (prod) {
+          const tipo = String(prod.tipo || '').toLowerCase();
+          const cat = String(prod.categoria || '').toLowerCase();
+          const isApp = tipo.indexOf('app') !== -1 || tipo.indexOf('aplicativo') !== -1;
+          const isFinance = cat.indexOf('finan') !== -1;
+          const isRH = cat.indexOf('pessoas') !== -1 || cat.indexOf('rh') !== -1;
+          const href = safeHref(prod.url);
+          const available = Boolean(prod.disponivel !== false && href);
+          const priceOptions = Array.isArray(prod.precos) && prod.precos.length > 0 ? prod.precos : [];
+          const primaryOpt = priceOptions[0] || null;
+          const periodSuffixMap = { unico: '', mensal: '/mês', semestral: '/semestre', anual: '/ano' };
+          const periodLabelMap = { unico: 'único', mensal: 'mensal', semestral: 'semestral', anual: 'anual' };
+          const primaryPer = primaryOpt && primaryOpt.periodicidade ? String(primaryOpt.periodicidade).toLowerCase() : 'unico';
+          const primarySuffix = periodSuffixMap[primaryPer] || '';
+          const rawPrice = String((primaryOpt && primaryOpt.valor) || prod.preco || '').trim();
+          const cleanedPrice = rawPrice.replace(/R\$/gi, '').trim();
+          const normalizedPrice = cleanedPrice.indexOf(',') !== -1
+            ? cleanedPrice.replace(/\./g, '').replace(',', '.')
+            : cleanedPrice;
+          const numPrice = Number(normalizedPrice);
+          const hasPositivePrice = isFinite(numPrice) && numPrice > 0;
+          const isNonZeroText = Boolean(cleanedPrice && !/^0([.,]0+)?$/.test(cleanedPrice));
+          const priceLabel = !available
+            ? 'Em breve'
+            : hasPositivePrice || isNonZeroText
+              ? formatCurrencyBRL(rawPrice)
+              : 'Gratuito';
+          const priceMetaLabel = !available
+            ? 'Lançamento'
+            : primaryOpt && primaryPer !== 'unico'
+              ? 'Plano ' + (periodLabelMap[primaryPer] || primaryPer)
+              : isApp
+                ? 'Acesso imediato'
+                : 'Download imediato';
+          const metaLabel = [prod.tipo, prod.categoria].filter(Boolean).join(' · ') || 'Produto Digital';
+
+          const card = el(
+            'article',
+            'bg-white rounded-2xl border border-slate-200 flex flex-col justify-between transition-shadow ' +
+              (available ? 'hover:shadow-md' : 'opacity-85')
+          );
+
+          const body = el('div', 'p-6 space-y-4');
+          const topRow = el('div', 'flex items-center justify-between gap-2');
+          const iconWrap = el('div', 'w-11 h-11 rounded-xl bg-slate-100 text-[#0D264C] flex items-center justify-center shrink-0');
+          if (isApp) {
+            iconWrap.appendChild(icon('app-window', 'w-5 h-5 text-[#0D264C]'));
+          } else if (isFinance) {
+            iconWrap.appendChild(icon('dollar-sign', 'w-5 h-5 text-[#188c5b]'));
+          } else if (isRH) {
+            iconWrap.appendChild(icon('users', 'w-5 h-5 text-[#c96d00]'));
+          } else {
+            iconWrap.appendChild(icon('trending-up', 'w-5 h-5 text-[#0D264C]'));
+          }
+          topRow.appendChild(iconWrap);
+          topRow.appendChild(
+            el('span', 'text-xs font-medium text-slate-500 text-right', metaLabel + (available ? '' : ' · Em breve'))
+          );
+          body.appendChild(topRow);
+          body.appendChild(el('h3', 'font-heading font-bold text-lg text-[#0D264C] leading-snug', prod.nome));
+          body.appendChild(el('p', 'text-sm text-slate-600 leading-relaxed', prod.descricao));
+
+          if (priceOptions.length > 1) {
+            const extraWrap = el('div', 'pt-2 border-t border-slate-100 space-y-1');
+            extraWrap.appendChild(el('p', 'text-[11px] font-semibold text-slate-500', 'Outras opções de pagamento'));
+            const list = el('div', 'flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-700 tabular-nums');
+            priceOptions.slice(1).forEach(function (opt) {
+              const span = el('span');
+              const strong = el('strong', 'font-semibold text-[#0D264C]', formatCurrencyBRL(opt.valor));
+              span.appendChild(strong);
+              const per = opt.periodicidade ? String(opt.periodicidade).toLowerCase() : 'unico';
+              span.appendChild(document.createTextNode(per === 'unico' ? ' (único)' : ' ' + (periodSuffixMap[per] || '')));
+              list.appendChild(span);
+            });
+            extraWrap.appendChild(list);
+            body.appendChild(extraWrap);
+          }
+
+          card.appendChild(body);
+
+          const foot = el('div', 'px-6 py-4 border-t border-slate-100 flex items-center justify-between gap-4');
+          const priceWrap = el('div');
+          priceWrap.appendChild(el('span', 'text-[11px] text-slate-500 block', priceMetaLabel));
+          const priceEl = el('span', 'font-heading font-bold text-lg text-[#0D264C] tabular-nums', priceLabel);
+          if (available && primarySuffix) {
+            priceEl.appendChild(el('span', 'text-xs font-medium text-slate-500', primarySuffix));
+          }
+          priceWrap.appendChild(priceEl);
+          foot.appendChild(priceWrap);
+
+          if (available && href) {
+            const a = el(
+              'a',
+              'inline-flex items-center gap-1.5 bg-[#0D264C] hover:bg-[#081933] text-white text-xs font-bold px-4 py-2.5 rounded-lg transition-colors whitespace-nowrap'
+            );
+            a.href = href;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.appendChild(document.createTextNode(hasPositivePrice || isNonZeroText ? 'Adquirir' : 'Acessar'));
+            a.appendChild(icon('shopping-cart', 'w-3.5 h-3.5'));
+            foot.appendChild(a);
+          } else {
+            const btn = el(
+              'button',
+              'bg-slate-200 text-slate-500 text-xs font-semibold px-4 py-2.5 rounded-lg cursor-not-allowed whitespace-nowrap',
+              'Indisponível'
+            );
+            btn.type = 'button';
+            btn.disabled = true;
+            foot.appendChild(btn);
+          }
+
+          card.appendChild(foot);
+          container.appendChild(card);
+        });
+
+        refreshIcons();
+      }
+
+      // 5. Render Mentor
+      function renderMentor(mentor) {
+        const container = document.getElementById('mentor-container');
+        container.innerHTML = '';
+
+        const leftCol = el('div', 'lg:col-span-5');
+        const darkCard = el('div', 'bg-[#081933] text-white rounded-2xl p-8 space-y-6 text-center');
+        const avatarWrap = el(
+          'div',
+          'w-28 h-28 mx-auto rounded-full bg-[#26C983]/15 border-2 border-[#26C983]/45 overflow-hidden flex items-center justify-center'
+        );
+
+        const photoHref = safeHref(mentor.fotoUrl);
+        if (photoHref) {
+          const img = document.createElement('img');
+          img.src = photoHref;
+          img.alt = mentor.nome;
+          img.referrerPolicy = 'no-referrer';
+          img.className = 'w-full h-full object-cover';
+          img.onerror = function () {
+            avatarWrap.innerHTML = '';
+            avatarWrap.appendChild(icon('user-check', 'w-12 h-12 text-[#26C983]'));
+            refreshIcons();
+          };
+          avatarWrap.appendChild(img);
+        } else {
+          avatarWrap.appendChild(icon('user-check', 'w-12 h-12 text-[#26C983]'));
+        }
+        darkCard.appendChild(avatarWrap);
+
+        const titleWrap = el('div');
+        titleWrap.appendChild(el('h3', 'font-heading text-2xl font-bold text-white', mentor.nome));
+        titleWrap.appendChild(el('p', 'text-xs text-[#26C983] font-medium mt-1', mentor.cargo));
+        darkCard.appendChild(titleWrap);
+
+        if (Array.isArray(mentor.credenciais) && mentor.credenciais.length > 0) {
+          const creds = el('div', 'pt-5 border-t border-white/10 space-y-3 text-left text-xs sm:text-sm text-slate-200');
+          mentor.credenciais.forEach(function (cred) {
+            const row = el('div', 'flex items-center gap-2.5');
+            const ic = cred.tipo === 'graduacao' ? 'graduation-cap' : cred.tipo === 'certificacao' ? 'award' : 'briefcase';
+            row.appendChild(icon(ic, 'w-4 h-4 text-[#26C983] shrink-0'));
+            row.appendChild(el('span', '', cred.texto));
+            creds.appendChild(row);
+          });
+          darkCard.appendChild(creds);
+        }
+        leftCol.appendChild(darkCard);
+
+        const rightCol = el('div', 'lg:col-span-7 space-y-6');
+        if (mentor.kicker) {
+          rightCol.appendChild(el('p', 'text-xs font-semibold text-[#188c5b] tracking-wide', mentor.kicker));
+        }
+        rightCol.appendChild(el('h2', 'font-heading text-3xl sm:text-4xl font-extrabold text-[#0D264C]', mentor.titulo));
+        rightCol.appendChild(el('p', 'text-slate-600 text-sm sm:text-base leading-relaxed', mentor.descricao));
+
+        if (Array.isArray(mentor.pilares) && mentor.pilares.length > 0) {
+          const pilaresWrap = el('div', 'space-y-5 pt-2');
+          mentor.pilares.forEach(function (item, idx) {
+            const row = el('div', 'flex gap-4');
+            row.appendChild(el('span', 'font-mono text-sm font-semibold text-[#188c5b] tabular-nums shrink-0 pt-0.5', String(idx + 1).padStart(2, '0') + '.'));
+            const txt = el('div');
+            txt.appendChild(el('h3', 'font-heading font-bold text-sm sm:text-base text-[#0D264C]', item.titulo));
+            txt.appendChild(el('p', 'text-sm text-slate-600 mt-0.5 leading-relaxed', item.desc));
+            row.appendChild(txt);
+            pilaresWrap.appendChild(row);
+          });
+          rightCol.appendChild(pilaresWrap);
         }
 
-        function renderizarCardsCursos(cursos) {
-            const container = document.getElementById('cursos-cards-container');
-            if (!container) return;
-
-            container.innerHTML = cursos.map(curso => {
-                const isInscricoesAbertas = curso.status === "Inscrições Abertas";
-
-                if (isInscricoesAbertas) {
-                    return `
-                    <div class="bg-white rounded-2xl border-2 border-brand-emerald/30 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-                        <div class="lg:col-span-8 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
-                            <div>
-                                <div class="flex flex-wrap items-center gap-3 mb-4">
-                                    <span class="bg-brand-navy text-white text-xs font-bold px-3 py-1 rounded-md">${curso.modulo}</span>
-                                    <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-md flex items-center gap-1">
-                                        <i data-lucide="video" class="w-3.5 h-3.5"></i> 100% Ao Vivo via Google Meet
-                                    </span>
-                                    <span class="bg-orange-100 text-orange-800 text-xs font-semibold px-3 py-1 rounded-md flex items-center gap-1">
-                                        <i data-lucide="users" class="w-3.5 h-3.5"></i> Máximo 10 Alunos
-                                    </span>
-                                </div>
-
-                                <h3 class="font-heading text-2xl sm:text-3xl font-bold text-brand-navy mb-3">
-                                    ${curso.titulo}
-                                </h3>
-
-                                <p class="text-gray-600 text-sm sm:text-base mb-6">
-                                    ${curso.descricao}
-                                </p>
-
-                                ${curso.pilares && curso.pilares.length > 0 ? `
-                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-                                    ${curso.pilares.map(p => `
-                                        <div class="p-4 rounded-xl bg-gray-50 border border-gray-100 space-y-1">
-                                            <div class="w-8 h-8 rounded-lg bg-brand-navy/10 text-brand-navy flex items-center justify-center mb-2">
-                                                <i data-lucide="check-circle" class="w-4 h-4 text-brand-emerald"></i>
-                                            </div>
-                                            <h4 class="font-bold text-sm text-brand-navy">${p.num}. ${p.titulo}</h4>
-                                            <p class="text-xs text-gray-500">${p.desc}</p>
-                                        </div>
-                                    `).join('')}
-                                </div>
-                                ` : ''}
-
-                                ${curso.cronogramaUrl ? `
-                                <div class="mb-8">
-                                    <a href="${curso.cronogramaUrl}" class="inline-flex items-center gap-2 text-xs font-heading font-bold text-brand-navy hover:text-brand-emerald bg-brand-grayLight/60 hover:bg-brand-grayLight px-4 py-2.5 rounded-lg transition-colors">
-                                        <i data-lucide="list-ordered" class="w-4 h-4 text-brand-emerald"></i> Veja o cronograma completo
-                                    </a>
-                                </div>
-                                ` : ''}
-
-                                <div class="flex flex-wrap items-center gap-y-2 gap-x-6 text-xs text-gray-600 border-t border-gray-100 pt-4">
-                                    ${curso.data ? `
-                                    <div class="flex items-center gap-1.5">
-                                        <i data-lucide="calendar" class="w-4 h-4 text-brand-emerald"></i>
-                                        <span><strong>Próxima Turma:</strong> ${curso.data} ${curso.diaSemana ? '(' + curso.diaSemana + ')' : ''}</span>
-                                    </div>` : ''}
-                                    ${curso.horario ? `
-                                    <div class="flex items-center gap-1.5">
-                                        <i data-lucide="clock" class="w-4 h-4 text-brand-emerald"></i>
-                                        <span><strong>Horário:</strong> ${curso.horario}</span>
-                                    </div>` : ''}
-                                    ${curso.duracao ? `
-                                    <div class="flex items-center gap-1.5">
-                                        <i data-lucide="book-open" class="w-4 h-4 text-brand-emerald"></i>
-                                        <span><strong>Duração:</strong> ${curso.duracao}</span>
-                                    </div>` : ''}
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="lg:col-span-4 bg-brand-navy text-white p-6 sm:p-8 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-white/10">
-                            <div class="space-y-6">
-                                <div class="space-y-1">
-                                    <span class="text-xs text-gray-400 uppercase tracking-widest font-semibold block">Condição de Lançamento</span>
-                                    <div class="flex items-baseline gap-2">
-                                        <span class="text-gray-400 line-through text-sm">${curso.precoDe || 'R$ 347,00'}</span>
-                                        <span class="text-3xl font-extrabold text-brand-emerald font-heading">${curso.precoPor || 'R$ 179,90'}</span>
-                                    </div>
-                                    <p class="text-xs text-gray-300">ou em até <strong>${curso.parcelas || '4x de R$ 49,90'}</strong> no cartão</p>
-                                </div>
-
-                                <div class="space-y-2 text-xs text-gray-300">
-                                    <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-emerald"></i> <span>Aulas 100% ao vivo</span></div>
-                                    <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-emerald"></i> <span>Estudos de caso reais a cada aula</span></div>
-                                    <div class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-emerald"></i> <span>Suporte individual nas suas planilhas</span></div>
-                                </div>
-
-                                <div class="p-3 rounded-lg bg-white/5 border border-white/10 text-center">
-                                    <span class="text-xs text-brand-emerald font-semibold flex items-center justify-center gap-1">
-                                        <i data-lucide="shield-check" class="w-4 h-4"></i> Garantia de Aprendizado
-                                    </span>
-                                </div>
-                            </div>
-
-                            <div class="pt-6 mt-6 border-t border-white/10 space-y-3">
-                                <a href="${curso.url || '#'}" class="w-full bg-brand-emerald hover:bg-brand-emeraldHover text-brand-navyDark font-heading font-bold py-3.5 px-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 text-center">
-                                    Garantir Minha Vaga <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                                </a>
-                                <p class="text-[11px] text-center text-gray-400">Restam poucas vagas para esta turma.</p>
-                            </div>
-                        </div>
-                    </div>
-                    `;
-                } else {
-                    let infoEmBreve = '';
-                    if (curso.diaSemana && curso.diaSemana.trim() !== '') {
-                        infoEmBreve += `<span><i data-lucide="calendar" class="w-3.5 h-3.5 inline text-brand-navy mr-1"></i> ${curso.diaSemana}</span>`;
-                    }
-                    if (curso.horario && curso.horario.trim() !== '') {
-                        infoEmBreve += `<span><i data-lucide="clock" class="w-3.5 h-3.5 inline text-brand-navy mr-1"></i> ${curso.horario}</span>`;
-                    }
-                    if (curso.duracao && curso.duracao.trim() !== '') {
-                        infoEmBreve += `<span><i data-lucide="book-open" class="w-3.5 h-3.5 inline text-brand-navy mr-1"></i> ${curso.duracao}</span>`;
-                    }
-                    
-                    let containerInfos = '';
-                    if (infoEmBreve !== '') {
-                        containerInfos = `<div class="flex flex-wrap items-center justify-center md:justify-start gap-4 text-xs text-gray-500 pt-2">${infoEmBreve}</div>`;
-                    }
-
-                    return `
-                    <div class="bg-gray-100 rounded-2xl p-6 sm:p-8 border border-gray-200 flex flex-col md:flex-row items-center justify-between gap-6">
-                        <div class="space-y-2 text-center md:text-left w-full">
-                            <span class="bg-orange-100 text-brand-orange text-xs font-bold px-2.5 py-1 rounded inline-block uppercase tracking-wide">EM BREVE</span>
-                            <h4 class="font-heading font-bold text-xl text-brand-navy">${curso.modulo}: ${curso.titulo}</h4>
-                            <p class="text-xs sm:text-sm text-gray-600 max-w-2xl">
-                                ${curso.descricao}
-                            </p>
-                            ${containerInfos}
-                            ${curso.cronogramaUrl ? `
-                            <div class="pt-2">
-                                <a href="${curso.cronogramaUrl}" class="inline-flex items-center gap-2 text-xs font-heading font-bold text-brand-navy hover:text-brand-emerald bg-white hover:bg-brand-grayLight px-3 py-2 rounded-lg border border-gray-200 transition-colors">
-                                    <i data-lucide="list-ordered" class="w-4 h-4 text-brand-emerald"></i> Veja o cronograma completo
-                                </a>
-                            </div>
-                            ` : ''}
-                        </div>
-                        <a href="${curso.url || '#'}" target="_blank" class="bg-brand-navy hover:bg-brand-navyDark text-white font-medium text-xs sm:text-sm px-5 py-3 rounded-xl transition-colors whitespace-nowrap text-center flex items-center gap-2 shrink-0">
-                            <i data-lucide="message-circle" class="w-4 h-4 text-brand-emerald"></i> Entrar na Lista de Espera
-                        </a>
-                    </div>
-                    `;
-                }
-            }).join('');
-
-            lucide.createIcons();
+        if (mentor.citacao) {
+          rightCol.appendChild(
+            el(
+              'blockquote',
+              'mt-4 p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 italic leading-relaxed',
+              '“' + mentor.citacao + '”'
+            )
+          );
         }
-    </script>
+
+        container.appendChild(leftCol);
+        container.appendChild(rightCol);
+        refreshIcons();
+      }
+
+      // 6. Render FAQ
+      let openFaqId = 'faq-1';
+      function renderFaq() {
+        const container = document.getElementById('faq-container');
+        container.innerHTML = '';
+
+        FAQ_ITEMS.forEach(function (item) {
+          const isOpen = openFaqId === item.id;
+          const box = el('div', 'bg-white rounded-xl border border-slate-200 overflow-hidden');
+          const btn = el(
+            'button',
+            'w-full px-5 py-4 text-left font-heading font-bold text-sm sm:text-base text-[#0D264C] flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors'
+          );
+          btn.type = 'button';
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          btn.appendChild(el('span', '', item.question));
+          btn.appendChild(icon('chevron-down', 'w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200' + (isOpen ? ' rotate-180' : '')));
+          btn.addEventListener('click', function () {
+            openFaqId = openFaqId === item.id ? null : item.id;
+            renderFaq();
+          });
+          box.appendChild(btn);
+
+          if (isOpen) {
+            box.appendChild(el('div', 'px-5 pb-5 pt-2 text-sm text-slate-600 border-t border-slate-100 leading-relaxed', item.answer));
+          }
+          container.appendChild(box);
+        });
+
+        refreshIcons();
+      }
+
+      // 7. Funnel Calculator
+      const simInputs = {
+        meta: document.getElementById('sim-meta'),
+        ticket: document.getElementById('sim-ticket'),
+        vl: document.getElementById('sim-vl'),
+        lo: document.getElementById('sim-lo'),
+        oc: document.getElementById('sim-oc'),
+      };
+      function recalcFunnel() {
+        const meta = Math.max(0, parseFloat(simInputs.meta.value) || 0);
+        const ticket = Math.max(1, parseFloat(simInputs.ticket.value) || 1);
+        const rVL = Math.max(0.1, parseFloat(simInputs.vl.value) || 1) / 100;
+        const rLO = Math.max(0.1, parseFloat(simInputs.lo.value) || 1) / 100;
+        const rOC = Math.max(0.1, parseFloat(simInputs.oc.value) || 1) / 100;
+
+        const clientes = Math.ceil(meta / ticket);
+        const opps = Math.ceil(clientes / rOC);
+        const leads = Math.ceil(opps / rLO);
+        const visitantes = Math.ceil(leads / rVL);
+
+        document.getElementById('sim-clientes').value = clientes.toLocaleString('pt-BR');
+        document.getElementById('out-visitantes').textContent = visitantes.toLocaleString('pt-BR');
+        document.getElementById('out-leads').textContent = leads.toLocaleString('pt-BR');
+        document.getElementById('out-opps').textContent = opps.toLocaleString('pt-BR');
+        document.getElementById('out-clientes').textContent = clientes.toLocaleString('pt-BR');
+        document.getElementById('out-leads-dia').textContent = Math.ceil(leads / 20).toLocaleString('pt-BR') + ' / dia';
+        document.getElementById('out-leads-sem').textContent = Math.ceil(leads / 4).toLocaleString('pt-BR') + ' / sem';
+      }
+      Object.keys(simInputs).forEach(function (k) {
+        simInputs[k].addEventListener('input', recalcFunnel);
+      });
+      document.getElementById('sim-reset').addEventListener('click', function () {
+        simInputs.meta.value = '50000';
+        simInputs.ticket.value = '2500';
+        simInputs.vl.value = '5';
+        simInputs.lo.value = '20';
+        simInputs.oc.value = '25';
+        recalcFunnel();
+      });
+      recalcFunnel();
+
+      // 8. Legal Modal
+      const legalModal = document.getElementById('legal-modal');
+      const legalTitle = document.getElementById('legal-modal-title');
+      const legalBody = document.getElementById('legal-modal-body');
+
+      function openLegal(kind) {
+        const isTermos = kind === 'termos';
+        legalTitle.textContent = isTermos ? 'Termos de Uso' : 'Política de Privacidade';
+        legalBody.innerHTML = '';
+        const paragraphs = isTermos
+          ? [
+              'Os materiais, planilhas e aulas ao vivo disponibilizados pela Hub Planilhas são de uso individual do aluno ou comprador, sendo proibida a revenda ou redistribuição não autorizada.',
+              'As inscrições em turmas ao vivo garantem acesso aos encontros agendados, gravações por 1 ano e materiais práticos de apoio da turma contratada.',
+              'O processamento financeiro é realizado em ambiente externo seguro (Mercado Pago ou Hotmart, conforme o produto adquirido).',
+            ]
+          : [
+              'Coletamos apenas os dados fornecidos diretamente por você no formulário de inscrição (nome completo, e-mail e WhatsApp) com a finalidade exclusiva de enviar acessos às aulas, materiais de apoio e suporte ao aluno.',
+              'Não vendemos ou compartilhamos suas informações pessoais com terceiros para fins publicitários.',
+              'Você pode solicitar a atualização ou exclusão do seu cadastro a qualquer momento pelos canais oficiais de atendimento da Hub Planilhas.',
+            ];
+        paragraphs.forEach(function (p) {
+          legalBody.appendChild(el('p', '', p));
+        });
+        legalModal.classList.remove('hidden');
+        refreshIcons();
+      }
+      function closeLegal() {
+        legalModal.classList.add('hidden');
+      }
+      document.querySelectorAll('.legal-open-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openLegal(btn.getAttribute('data-legal'));
+        });
+      });
+      document.getElementById('legal-modal-close').addEventListener('click', closeLegal);
+      document.getElementById('legal-modal-ok').addEventListener('click', closeLegal);
+      legalModal.addEventListener('click', function (e) {
+        if (e.target === legalModal) closeLegal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !legalModal.classList.contains('hidden')) closeLegal();
+      });
+
+      // 9. Initial Render + Live Sync from Public Google Sheets
+      renderCursos(CURSOS_BASE);
+      renderProdutos(PRODUTOS_BASE);
+      renderMentor(MENTOR_DATA);
+      renderFaq();
+      refreshIcons();
+
+      async function loadFromSheets() {
+        try {
+          const res = await fetch(SHEETS_API_URL + '?action=listarCursos');
+          const json = await res.json();
+          if (json && json.status === 'success' && Array.isArray(json.data) && json.data.length > 0) {
+            const merged = CURSOS_BASE.map(function (b) { return Object.assign({}, b); });
+            json.data.forEach(function (apiItem) {
+              const modLower = String(apiItem.modulo || '').toLowerCase();
+              const target = merged.find(function (c) {
+                return c.modulo.toLowerCase() === modLower || modLower.indexOf(c.modulo.toLowerCase()) !== -1;
+              });
+              if (target) {
+                target.id = apiItem.id || target.id;
+                target.status = apiItem.status || target.status;
+                target.data = formatarDataBR(apiItem.data);
+                target.diaSemana = apiItem.diaSemana || target.diaSemana;
+                target.horario = apiItem.horario || target.horario;
+                target.duracao = apiItem.duracao || target.duracao;
+                if (apiItem.urlCronograma) {
+                  target.urlCronograma = String(apiItem.urlCronograma).indexOf('modulo1') !== -1
+                    ? 'modulo1.html'
+                    : apiItem.urlCronograma;
+                }
+                if (apiItem.urlCheckout) {
+                  target.urlCheckout = String(apiItem.urlCheckout).indexOf('webcheckoutmod1') !== -1
+                    ? 'webcheckoutmod1.html'
+                    : apiItem.urlCheckout;
+                }
+                if (apiItem.titulo) target.titulo = apiItem.titulo;
+                if (apiItem.valor) target.precoPor = formatCurrencyBRL(apiItem.valor);
+              } else if (apiItem.modulo) {
+                merged.push(
+                  Object.assign({}, apiItem, {
+                    data: formatarDataBR(apiItem.data),
+                    descricao:
+                      apiItem.descricao ||
+                      'Treinamento corporativo 100% prático focado em tomada de decisão.',
+                  })
+                );
+              }
+            });
+            renderCursos(merged);
+          }
+        } catch (_) {}
+
+        await refreshProdutosFromSheets();
+      }
+
+      async function refreshProdutosFromSheets() {
+        try {
+          const res = await fetch(SHEETS_API_URL + '?action=listarProdutos', { cache: 'no-store' });
+          const json = await res.json();
+          if (json && json.status === 'success' && Array.isArray(json.data) && json.data.length > 0) {
+            const mapped = json.data
+              .filter(function (p) { return Boolean(p && String(p.nome || '').trim()); })
+              .map(function (p) {
+                return Object.assign({}, p, { disponivel: Boolean(safeHref(p.url)) });
+              });
+            if (mapped.length > 0) {
+              renderProdutos(mapped);
+            }
+          }
+        } catch (_) {}
+      }
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') {
+          refreshProdutosFromSheets();
+        }
+      });
+      window.addEventListener('focus', function () {
+        refreshProdutosFromSheets();
+      });
+
+      loadFromSheets();
+    })();
+  </script>
 </body>
 </html>
