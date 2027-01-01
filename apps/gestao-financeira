@@ -1,0 +1,1207 @@
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App de Gestão Financeira e Lucratividade | Hub Planilhas</title>
+  <meta
+    name="description"
+    content="Controle seu lucro real, concilie maquininhas e cartões sem duplicar nada e tome decisões com DRE profissional. Sem mensalidade de ERP e com dados 100% privados."
+  />
+  <meta property="og:title" content="App de Gestão Financeira e Lucratividade | Hub Planilhas" />
+  <meta
+    property="og:description"
+    content="Saiba exatamente quanto sobra no seu caixa todos os meses. Conciliação de maquininhas, DRE profissional e lucro líquido real em uma visão simples."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/png" href="FavIcon.png" />
+
+  <!-- Google Fonts: Montserrat, Poppins e JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#0D264C',
+              navyDark: '#081933',
+              emerald: '#26C983',
+              emeraldHover: '#1eb072',
+              orange: '#FF9012',
+            },
+          },
+          fontFamily: {
+            heading: ['Montserrat', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            body: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+      text-wrap: balance;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-[#26C983] selection:text-[#081933]">
+  <div class="min-h-screen flex flex-col">
+    <!-- HEADER -->
+    <header class="sticky top-0 z-50 bg-[#081933]/95 backdrop-blur border-b border-white/10 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-8">
+        <a
+          href="index.html"
+          class="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#26C983] rounded-lg"
+          aria-label="Voltar para Hub Planilhas"
+        >
+          <img
+            src="https://www.hubplanilhas.com.br/imagens/LogoHubPlanilhas.png"
+            alt="Hub Planilhas"
+            referrerpolicy="no-referrer"
+            class="h-9 w-auto object-contain"
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+          />
+          <span class="hidden inline-flex items-center gap-2.5 whitespace-nowrap shrink-0">
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="32" height="32" rx="8" fill="#26C983" fill-opacity="0.16" />
+              <rect x="6" y="7" width="8" height="8" rx="2" fill="#26C983" />
+              <rect x="17" y="7" width="9" height="8" rx="2" fill="#FFFFFF" fill-opacity="0.9" />
+              <rect x="6" y="18" width="8" height="7" rx="2" fill="#FFFFFF" fill-opacity="0.65" />
+              <rect x="17" y="18" width="9" height="7" rx="2" fill="#26C983" fill-opacity="0.7" />
+            </svg>
+            <span class="font-heading font-extrabold tracking-tight text-white text-lg">
+              Hub <span class="text-[#26C983]">Planilhas</span>
+            </span>
+          </span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+          <a href="#beneficios" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Benefícios</a>
+          <a href="#features" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Features</a>
+          <a href="#comprar" class="hover:text-[#26C983] transition-colors whitespace-nowrap shrink-0">Como Comprar</a>
+          <a href="#acessar" class="hover:text-[#26C983] transition-colors whitespace-nowrap shrink-0">Como Acessar</a>
+          <a href="#faq" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Dúvidas</a>
+        </nav>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a
+            href="https://go.hotmart.com/F109317463L"
+            target="_blank"
+            rel="noopener noreferrer"
+            id="header-cta"
+            class="hidden md:inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-[#081933] bg-[#26C983] hover:bg-[#1eb072] transition-colors whitespace-nowrap shrink-0"
+          >
+            Adquirir
+            <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>
+          </a>
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+            class="md:hidden text-slate-200 hover:text-white p-2 rounded-lg"
+          >
+            <i data-lucide="menu" id="mobile-menu-icon-open" class="w-6 h-6"></i>
+            <i data-lucide="x" id="mobile-menu-icon-close" class="w-6 h-6 hidden"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden bg-[#081933] border-t border-white/10 px-4 py-4 space-y-2">
+        <a href="#beneficios" class="mobile-nav-link block py-2.5 px-2 text-sm text-slate-200 hover:text-[#26C983] rounded-lg">Benefícios</a>
+        <a href="#features" class="mobile-nav-link block py-2.5 px-2 text-sm text-slate-200 hover:text-[#26C983] rounded-lg">Features do App</a>
+        <a href="#demonstracao" class="mobile-nav-link block py-2.5 px-2 text-sm text-slate-200 hover:text-[#26C983] rounded-lg">Simulação de Lucro</a>
+        <a href="#comprar" class="mobile-nav-link block py-2.5 px-2 text-sm text-slate-200 hover:text-[#26C983] rounded-lg">Passo a Passo para Comprar</a>
+        <a href="#acessar" class="mobile-nav-link block py-2.5 px-2 text-sm text-slate-200 hover:text-[#26C983] rounded-lg">Passo a Passo para Acessar</a>
+        <a href="#faq" class="mobile-nav-link block py-2.5 px-2 text-sm text-slate-200 hover:text-[#26C983] rounded-lg">Dúvidas Frequentes</a>
+        <a
+          href="https://gestaoderesultados-hubplanilhas.ai.studio"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="block py-2.5 px-2 text-sm text-[#26C983] hover:text-white rounded-lg"
+        >
+          Acessar o App
+        </a>
+        <a href="index.html" class="block py-2.5 px-2 text-sm text-slate-400 hover:text-white rounded-lg">Voltar para Hub Planilhas</a>
+        <a
+          href="https://go.hotmart.com/F109317463L"
+          target="_blank"
+          rel="noopener noreferrer"
+          id="mobile-cta"
+          class="mt-2 block text-center w-full py-2.5 px-4 rounded-lg bg-[#26C983] text-[#081933] font-semibold text-sm"
+        >
+          Adquirir na Hotmart
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- HERO -->
+      <section class="relative bg-gradient-to-b from-[#081933] via-[#0D264C] to-[#0a1e3c] text-white pt-14 pb-20 lg:pt-20 lg:pb-24 overflow-hidden">
+        <div
+          class="absolute inset-0 opacity-[0.07] pointer-events-none"
+          style="background-image: radial-gradient(#26C983 1px, transparent 1px); background-size: 26px 26px;"
+          aria-hidden="true"
+        ></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+            <div class="lg:col-span-7 flex flex-col justify-center space-y-6 text-center lg:text-left">
+              <p class="text-xs sm:text-sm font-medium text-[#26C983] tracking-wide">
+                App de gestão financeira · Acesso imediato no navegador
+              </p>
+
+              <h1 class="font-heading font-extrabold text-[clamp(2rem,3.8vw,3.35rem)] leading-[1.12] tracking-tight text-white">
+                Saiba exatamente quanto
+                <span class="text-[#26C983]">sobra no seu caixa</span> todos os meses.
+              </h1>
+
+              <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                Controle seu lucro real, concilie maquininhas e cartões sem duplicar nada e tome
+                decisões com DRE profissional. Tudo sem mensalidade de ERP e com dados 100% privados.
+              </p>
+
+              <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                <a
+                  href="https://go.hotmart.com/F109317463L"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id="hero-buy-cta"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#26C983] hover:bg-[#1eb072] text-[#081933] font-heading font-bold px-7 py-3.5 rounded-xl text-sm sm:text-base transition-colors whitespace-nowrap"
+                >
+                  <span>Adquirir na Hotmart</span>
+                  <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                </a>
+                <a
+                  href="https://gestaoderesultados-hubplanilhas.ai.studio"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-white/25 hover:bg-white/10 text-white font-medium px-6 py-3.5 rounded-xl text-sm sm:text-base transition-colors whitespace-nowrap"
+                >
+                  Acessar o App
+                  <i data-lucide="external-link" class="w-4 h-4 text-[#26C983]"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Interactive DRE Preview -->
+            <div class="lg:col-span-5 flex flex-col">
+              <div class="h-full bg-[#081933]/90 border border-white/15 rounded-2xl p-6 shadow-2xl flex flex-col justify-between gap-5">
+                <div class="flex items-center justify-between gap-3 pb-4 border-b border-white/10">
+                  <span class="font-mono text-xs text-slate-300 truncate">Demonstracao_DRE.app</span>
+                  <div class="flex items-center gap-1 p-0.5 bg-white/5 rounded-lg shrink-0" id="dre-tabs">
+                    <button type="button" data-scenario="mes" class="dre-tab px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors whitespace-nowrap bg-[#26C983] text-[#081933]">Mês</button>
+                    <button type="button" data-scenario="trimestre" class="dre-tab px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors whitespace-nowrap text-slate-300 hover:text-white">Trimestre</button>
+                    <button type="button" data-scenario="enxuto" class="dre-tab px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors whitespace-nowrap text-slate-300 hover:text-white">Enxuto</button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                    <span class="text-xs text-slate-400 block">Lucro líquido real</span>
+                    <span id="dre-lucro" class="font-heading font-bold text-xl text-[#26C983] tabular-nums block mt-1">R$ 11.176</span>
+                    <span id="dre-margem" class="text-[11px] text-emerald-300 mt-1 block tabular-nums">Margem de 23,3%</span>
+                  </div>
+                  <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                    <span class="text-xs text-slate-400 block">Faturamento bruto</span>
+                    <span id="dre-fat" class="font-heading font-bold text-xl text-white tabular-nums block mt-1">R$ 48.000</span>
+                    <span id="dre-taxas-mini" class="text-[11px] text-slate-300 mt-1 block tabular-nums">Taxas: R$ 1.824</span>
+                  </div>
+                </div>
+
+                <div class="border border-white/10 rounded-xl overflow-hidden text-xs">
+                  <div class="bg-[#0D264C] px-3.5 py-2.5 font-semibold text-slate-300 flex items-center justify-between border-b border-white/10">
+                    <span>Linha da DRE</span>
+                    <span>Valor</span>
+                  </div>
+                  <div class="px-3.5 py-2.5 flex items-center justify-between border-b border-white/5">
+                    <span class="text-slate-200">Receita bruta</span>
+                    <span id="dre-row-fat" class="text-white tabular-nums font-medium">R$ 48.000</span>
+                  </div>
+                  <div class="px-3.5 py-2.5 flex items-center justify-between border-b border-white/5">
+                    <span class="text-slate-300">Taxas de maquininha e cartão</span>
+                    <span id="dre-row-taxas" class="text-[#FF9012] tabular-nums">(R$ 1.824)</span>
+                  </div>
+                  <div class="px-3.5 py-2.5 flex items-center justify-between border-b border-white/5">
+                    <span class="text-slate-300">Custos variáveis</span>
+                    <span id="dre-row-var" class="text-slate-300 tabular-nums">(R$ 19.200)</span>
+                  </div>
+                  <div class="px-3.5 py-2.5 flex items-center justify-between border-b border-white/5">
+                    <span class="text-slate-300">Despesas fixas</span>
+                    <span id="dre-row-fixo" class="text-slate-300 tabular-nums">(R$ 15.800)</span>
+                  </div>
+                  <div class="px-3.5 py-2.5 flex items-center justify-between bg-white/5">
+                    <span class="font-semibold text-[#26C983]">Resultado final</span>
+                    <span id="dre-row-final" class="font-heading font-bold text-[#26C983] tabular-nums">R$ 11.176</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-3 pt-2 border-t border-white/10 text-xs">
+                  <span id="dre-periodo-label" class="text-slate-400">Exemplo mensal ilustrativo</span>
+                  <a href="#demonstracao" class="text-[#26C983] hover:text-white font-semibold whitespace-nowrap shrink-0">Testar seus números →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-14 pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center lg:text-left">
+            <div>
+              <p id="proof-price" class="font-heading text-2xl font-bold text-white tabular-nums">R$99,90/ano</p>
+              <p class="text-xs text-slate-300 mt-1">Investimento acessível, sem mensalidade cara de ERP</p>
+            </div>
+            <div>
+              <p class="font-heading text-2xl font-bold text-[#26C983]">100% privado</p>
+              <p class="text-xs text-slate-300 mt-1">Dados financeiros da sua empresa sempre sob seu controle</p>
+            </div>
+            <div>
+              <p class="font-heading text-2xl font-bold text-white">Sem duplicidade</p>
+              <p class="text-xs text-slate-300 mt-1">Conciliação clara de maquininhas, cartões e despesas</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BENEFÍCIOS PARA O USUÁRIO -->
+      <section id="beneficios" class="py-20 bg-white border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl mx-auto text-center space-y-3 mb-14">
+            <p class="text-xs font-semibold text-[#188c5b] tracking-wide">Benefícios para o seu negócio</p>
+            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-[#0D264C]">
+              Faturar bem não significa lucrar bem
+            </h2>
+            <p class="text-slate-600 text-base leading-relaxed">
+              Veja o que muda na rotina da sua empresa quando você troca o improviso por uma visão
+              financeira confiável.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-7 sm:p-8 flex flex-col gap-5">
+              <p class="text-xs font-semibold text-slate-500 tracking-wide">Como acontece hoje sem controle estruturado</p>
+              <ul class="space-y-4 text-sm text-slate-600 leading-relaxed">
+                <li class="flex items-start gap-3 pb-4 border-b border-slate-200/80">
+                  <i data-lucide="x" class="w-4 h-4 text-[#FF9012] shrink-0 mt-0.5"></i>
+                  <span>Confundir o total vendido na maquininha com o dinheiro que realmente sobra.</span>
+                </li>
+                <li class="flex items-start gap-3 pb-4 border-b border-slate-200/80">
+                  <i data-lucide="x" class="w-4 h-4 text-[#FF9012] shrink-0 mt-0.5"></i>
+                  <span>Perder horas digitando extratos e conferindo comprovantes manualmente.</span>
+                </li>
+                <li class="flex items-start gap-3 pb-4 border-b border-slate-200/80">
+                  <i data-lucide="x" class="w-4 h-4 text-[#FF9012] shrink-0 mt-0.5"></i>
+                  <span>Planilhas pesadas que quebram fórmulas e duplicam lançamentos de cartão.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i data-lucide="x" class="w-4 h-4 text-[#FF9012] shrink-0 mt-0.5"></i>
+                  <span>Pagar caro em ERPs cheios de telas que você nunca usa.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-[#081933] text-white border border-white/10 rounded-2xl p-7 sm:p-8 flex flex-col gap-5">
+              <p class="text-xs font-semibold text-[#26C983] tracking-wide">Benefícios com o App de Gestão Financeira</p>
+              <ul class="space-y-4 text-sm text-slate-200 leading-relaxed">
+                <li class="flex items-start gap-3 pb-4 border-b border-white/10">
+                  <i data-lucide="check" class="w-4 h-4 text-[#26C983] shrink-0 mt-0.5"></i>
+                  <span>Enxergue seu lucro líquido real separado do faturamento bruto em poucos cliques.</span>
+                </li>
+                <li class="flex items-start gap-3 pb-4 border-b border-white/10">
+                  <i data-lucide="check" class="w-4 h-4 text-[#26C983] shrink-0 mt-0.5"></i>
+                  <span>Economize tempo eliminando conferências repetitivas e retrabalho em planilhas.</span>
+                </li>
+                <li class="flex items-start gap-3 pb-4 border-b border-white/10">
+                  <i data-lucide="check" class="w-4 h-4 text-[#26C983] shrink-0 mt-0.5"></i>
+                  <span>Tome decisões seguras com base em DRE gerencial clara e confiável.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i data-lucide="check" class="w-4 h-4 text-[#26C983] shrink-0 mt-0.5"></i>
+                  <span>Reduza custos de software mantendo seus dados 100% privados.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURES DO APP -->
+      <section id="features" class="py-20 bg-slate-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl mx-auto text-center space-y-3 mb-14">
+            <p class="text-xs font-semibold text-[#188c5b] tracking-wide">Features do App</p>
+            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-[#0D264C]">
+              Recursos feitos para quem precisa de clareza
+            </h2>
+            <p class="text-slate-600 text-base leading-relaxed">
+              Cada funcionalidade foi pensada para responder rapidamente às perguntas financeiras
+              mais importantes da sua empresa.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <article class="md:col-span-2 bg-white rounded-2xl border border-slate-200 p-7 sm:p-8 flex flex-col justify-between gap-4">
+              <span class="font-mono text-xs font-semibold text-[#188c5b] tabular-nums">01.</span>
+              <div class="space-y-2.5">
+                <h3 class="font-heading font-bold text-xl sm:text-2xl text-[#0D264C]">
+                  Conciliação de maquininhas e cartões sem duplicidade
+                </h3>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+                  Dê adeus ao erro clássico de somar a venda duas vezes ou esquecer as taxas da
+                  operadora. O app organiza seus recebimentos de cartão para que o resultado mostre
+                  exatamente o que realmente entrou na empresa.
+                </p>
+              </div>
+            </article>
+
+            <article class="bg-white rounded-2xl border border-slate-200 p-7 sm:p-8 flex flex-col justify-between gap-4">
+              <span class="font-mono text-xs font-semibold text-[#188c5b] tabular-nums">02.</span>
+              <div class="space-y-2.5">
+                <h3 class="font-heading font-bold text-xl text-[#0D264C]">DRE profissional e automática</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Acompanhe receita bruta, deduções, custos variáveis, despesas fixas e resultado
+                  final em um formato executivo direto.
+                </p>
+              </div>
+            </article>
+
+            <article class="bg-white rounded-2xl border border-slate-200 p-7 sm:p-8 flex flex-col justify-between gap-4">
+              <span class="font-mono text-xs font-semibold text-[#188c5b] tabular-nums">03.</span>
+              <div class="space-y-2.5">
+                <h3 class="font-heading font-bold text-xl text-[#0D264C]">Lucro real e margem líquida</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Pare de olhar apenas para o faturamento. Descubra quais meses deram lucro real e
+                  ajuste preços e custos no momento certo.
+                </p>
+              </div>
+            </article>
+
+            <article class="md:col-span-2 bg-[#0D264C] text-white rounded-2xl border border-white/10 p-7 sm:p-8 flex flex-col justify-between gap-4">
+              <span class="font-mono text-xs font-semibold text-[#26C983] tabular-nums">04.</span>
+              <div class="space-y-2.5">
+                <h3 class="font-heading font-bold text-xl sm:text-2xl text-white">
+                  Dados 100% privados e acesso direto pelo navegador
+                </h3>
+                <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+                  Você não precisa conectar senhas bancárias nem pagar assinaturas pesadas todo mês.
+                  O aplicativo funciona direto no navegador, em computadores Windows e Mac, mantendo
+                  seus números protegidos sob seu controle.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIMULAÇÃO INTERATIVA -->
+      <section id="demonstracao" class="py-20 bg-[#0D264C] text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl mx-auto text-center space-y-3 mb-12">
+            <p class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#26C983]">
+              <i data-lucide="calculator" class="w-4 h-4"></i>
+              Simulação rápida e gratuita
+            </p>
+            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold">
+              Descubra agora seu lucro líquido estimado
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base">
+              Preencha uma estimativa mensal da sua empresa e veja a diferença entre faturamento
+              bruto e o valor que realmente sobra.
+            </p>
+          </div>
+
+          <div class="bg-[#081933] border border-white/10 rounded-2xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+            <div class="lg:col-span-6 space-y-5">
+              <h3 class="font-heading font-bold text-lg text-[#26C983]">1. Informe uma média mensal</h3>
+
+              <div>
+                <label for="fin-fat" class="block text-xs font-medium text-slate-300 mb-1.5">Faturamento Mensal Bruto (R$)</label>
+                <div class="relative">
+                  <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">R$</span>
+                  <input id="fin-fat" type="number" min="0" value="40000" class="w-full bg-white/5 border border-white/15 rounded-xl pl-10 pr-4 py-2.5 text-white tabular-nums text-sm focus:outline-none focus:border-[#26C983]" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="fin-taxa" class="block text-xs font-medium text-slate-300 mb-1.5">Taxa média de cartão (%)</label>
+                  <input id="fin-taxa" type="number" step="0.1" min="0" max="40" value="3.8" class="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-white tabular-nums text-sm focus:outline-none focus:border-[#26C983]" />
+                </div>
+                <div>
+                  <label for="fin-var" class="block text-xs font-medium text-slate-300 mb-1.5">Custos variáveis (%)</label>
+                  <input id="fin-var" type="number" step="0.5" min="0" max="95" value="38" class="w-full bg-white/5 border border-white/15 rounded-xl px-4 py-2.5 text-white tabular-nums text-sm focus:outline-none focus:border-[#26C983]" />
+                </div>
+              </div>
+
+              <div>
+                <label for="fin-fixo" class="block text-xs font-medium text-slate-300 mb-1.5">Despesas Fixas Mensais (aluguel, folha, contas)</label>
+                <div class="relative">
+                  <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">R$</span>
+                  <input id="fin-fixo" type="number" min="0" value="14000" class="w-full bg-white/5 border border-white/15 rounded-xl pl-10 pr-4 py-2.5 text-white tabular-nums text-sm focus:outline-none focus:border-[#26C983]" />
+                </div>
+              </div>
+
+              <button id="fin-reset" type="button" class="inline-flex items-center gap-2 text-xs font-medium text-slate-300 hover:text-white pt-1">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                Restaurar exemplo padrão
+              </button>
+            </div>
+
+            <div class="lg:col-span-6 flex flex-col justify-between gap-6 lg:border-l lg:border-white/10 lg:pl-10">
+              <div class="space-y-5">
+                <div class="flex items-baseline justify-between gap-3">
+                  <h3 class="font-heading font-bold text-lg text-white">2. Resultado estimado</h3>
+                  <span class="text-xs text-slate-400">Visão simplificada</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                    <span class="text-xs text-slate-400 block">Lucro líquido no mês</span>
+                    <span id="out-lucro" class="font-heading font-extrabold text-2xl text-[#26C983] tabular-nums block mt-1">R$ 9.280</span>
+                  </div>
+                  <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+                    <span class="text-xs text-slate-400 block">Margem líquida</span>
+                    <span id="out-margem" class="font-heading font-extrabold text-2xl text-white tabular-nums block mt-1">23,2%</span>
+                  </div>
+                </div>
+
+                <div class="space-y-2.5 text-sm border-t border-white/10 pt-4">
+                  <div class="flex items-center justify-between">
+                    <span class="text-slate-300">Taxas de cartão no mês</span>
+                    <span id="out-taxas" class="text-[#FF9012] font-semibold tabular-nums">R$ 1.520</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-slate-300">Custos variáveis estimados</span>
+                    <span id="out-var" class="text-white font-semibold tabular-nums">R$ 15.200</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-slate-300">Sobra líquida a cada R$100 vendidos</span>
+                    <span id="out-sobra" class="text-[#26C983] font-semibold tabular-nums">R$ 23,20</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-slate-300">Ponto de equilíbrio mensal</span>
+                    <span id="out-eq" class="text-white font-semibold tabular-nums">R$ 24.055</span>
+                  </div>
+                </div>
+              </div>
+
+              <a
+                href="https://go.hotmart.com/F109317463L"
+                target="_blank"
+                rel="noopener noreferrer"
+                id="calc-buy-cta"
+                class="w-full inline-flex items-center justify-center gap-2 bg-[#26C983] hover:bg-[#1eb072] text-[#081933] font-heading font-bold py-3.5 px-5 rounded-xl text-sm transition-colors whitespace-nowrap"
+              >
+                <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                Adquirir na Hotmart
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PASSO A PASSO PARA COMPRAR E PARA ACESSAR -->
+      <section id="como-funciona" class="py-20 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl mx-auto text-center space-y-3 mb-14">
+            <p class="text-xs font-semibold text-[#188c5b] tracking-wide">Simples do início ao fim</p>
+            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-[#0D264C]">
+              Como comprar e como acessar o aplicativo
+            </h2>
+            <p class="text-slate-600 text-base leading-relaxed">
+              Siga o guia rápido abaixo para concluir sua compra na Hotmart e começar a usar o
+              aplicativo em poucos minutos.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+            <!-- Passo a passo para comprar -->
+            <div id="comprar" class="bg-slate-50 border border-slate-200 rounded-2xl p-7 sm:p-9 flex flex-col justify-between gap-8 scroll-mt-24">
+              <div class="space-y-6">
+                <div class="space-y-1.5 border-b border-slate-200 pb-4">
+                  <p class="text-xs font-semibold text-[#188c5b] tracking-wide">Etapa 1</p>
+                  <h3 class="font-heading text-2xl font-bold text-[#0D264C]">Passo a passo para comprar</h3>
+                </div>
+
+                <ol class="space-y-5">
+                  <li class="flex gap-4">
+                    <span class="font-mono text-sm font-semibold text-[#188c5b] tabular-nums shrink-0 pt-0.5">01.</span>
+                    <div>
+                      <h4 class="font-heading font-bold text-sm sm:text-base text-[#0D264C]">Clique em Adquirir</h4>
+                      <p class="text-sm text-slate-600 mt-0.5 leading-relaxed">Use qualquer botão Adquirir desta página para abrir o checkout oficial e seguro da Hotmart.</p>
+                    </div>
+                  </li>
+                  <li class="flex gap-4">
+                    <span class="font-mono text-sm font-semibold text-[#188c5b] tabular-nums shrink-0 pt-0.5">02.</span>
+                    <div>
+                      <h4 class="font-heading font-bold text-sm sm:text-base text-[#0D264C]">Preencha seus dados</h4>
+                      <p class="text-sm text-slate-600 mt-0.5 leading-relaxed">Informe seu nome completo e seu melhor email. Esse email será usado para identificar e liberar o seu acesso.</p>
+                    </div>
+                  </li>
+                  <li class="flex gap-4">
+                    <span class="font-mono text-sm font-semibold text-[#188c5b] tabular-nums shrink-0 pt-0.5">03.</span>
+                    <div>
+                      <h4 class="font-heading font-bold text-sm sm:text-base text-[#0D264C]">Escolha como pagar</h4>
+                      <p class="text-sm text-slate-600 mt-0.5 leading-relaxed">Finalize o pagamento por Pix ou cartão dentro do ambiente protegido da Hotmart.</p>
+                    </div>
+                  </li>
+                  <li class="flex gap-4">
+                    <span class="font-mono text-sm font-semibold text-[#188c5b] tabular-nums shrink-0 pt-0.5">04.</span>
+                    <div>
+                      <h4 class="font-heading font-bold text-sm sm:text-base text-[#0D264C]">Confirmação da compra</h4>
+                      <p class="text-sm text-slate-600 mt-0.5 leading-relaxed">Assim que o pagamento for aprovado, seu acesso é liberado para você entrar no aplicativo imediatamente.</p>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+
+              <a
+                href="https://go.hotmart.com/F109317463L"
+                target="_blank"
+                rel="noopener noreferrer"
+                id="step-buy-cta"
+                class="w-full inline-flex items-center justify-center gap-2 bg-[#0D264C] hover:bg-[#081933] text-white font-heading font-bold py-3.5 px-5 rounded-xl text-sm transition-colors whitespace-nowrap"
+              >
+                <i data-lucide="shopping-cart" class="w-4 h-4 text-[#26C983]"></i>
+                Adquirir na Hotmart
+              </a>
+            </div>
+
+            <!-- Passo a passo para acessar -->
+            <div id="acessar" class="bg-slate-50 border border-slate-200 rounded-2xl p-7 sm:p-9 flex flex-col justify-between gap-8 scroll-mt-24">
+              <div class="space-y-6">
+                <div class="space-y-1.5 border-b border-slate-200 pb-4">
+                  <p class="text-xs font-semibold text-[#188c5b] tracking-wide">Etapa 2</p>
+                  <h3 class="font-heading text-2xl font-bold text-[#0D264C]">Passo a passo para acessar</h3>
+                </div>
+
+                <ol class="space-y-5">
+                  <li class="flex gap-4">
+                    <span class="font-mono text-sm font-semibold text-[#188c5b] tabular-nums shrink-0 pt-0.5">01.</span>
+                    <div>
+                      <h4 class="font-heading font-bold text-sm sm:text-base text-[#0D264C]">Abra o endereço do app</h4>
+                      <p class="text-sm text-slate-600 mt-0.5 leading-relaxed">Clique em Acessar o App ou entre diretamente em gestaoderesultados-hubplanilhas.ai.studio no seu navegador.</p>
+                    </div>
+                  </li>
+                  <li class="flex gap-4">
+                    <span class="font-mono text-sm font-semibold text-[#188c5b] tabular-nums shrink-0 pt-0.5">02.</span>
+                    <div>
+                      <h4 class="font-heading font-bold text-sm sm:text-base text-[#0D264C]">Entre com seu email de compra</h4>
+                      <p class="text-sm text-slate-600 mt-0.5 leading-relaxed">Faça o acesso usando o mesmo email cadastrado na compra pela Hotmart.</p>
+                    </div>
+                  </li>
+                  <li class="flex gap-4">
+                    <span class="font-mono text-sm font-semibold text-[#188c5b] tabular-nums shrink-0 pt-0.5">03.</span>
+                    <div>
+                      <h4 class="font-heading font-bold text-sm sm:text-base text-[#0D264C]">Configure sua operação</h4>
+                      <p class="text-sm text-slate-600 mt-0.5 leading-relaxed">Cadastre seus dados iniciais, categorias e formas de recebimento em poucos minutos.</p>
+                    </div>
+                  </li>
+                  <li class="flex gap-4">
+                    <span class="font-mono text-sm font-semibold text-[#188c5b] tabular-nums shrink-0 pt-0.5">04.</span>
+                    <div>
+                      <h4 class="font-heading font-bold text-sm sm:text-base text-[#0D264C]">Salve nos favoritos</h4>
+                      <p class="text-sm text-slate-600 mt-0.5 leading-relaxed">Deixe o link salvo no navegador para acompanhar seu lucro e sua DRE sempre que precisar, no Windows ou no Mac.</p>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+
+              <a
+                href="https://gestaoderesultados-hubplanilhas.ai.studio"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 bg-[#26C983] hover:bg-[#1eb072] text-[#081933] font-heading font-bold py-3.5 px-5 rounded-xl text-sm transition-colors whitespace-nowrap"
+              >
+                Acessar o App agora
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OFERTA PRINCIPAL -->
+      <section id="oferta" class="py-20 bg-slate-50 border-b border-slate-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="rounded-2xl border border-slate-200 overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12">
+            <div class="lg:col-span-7 p-7 sm:p-10 bg-white flex flex-col justify-between gap-6">
+              <div class="space-y-4">
+                <p class="text-xs font-semibold text-[#188c5b] tracking-wide">Hub Planilhas · Gestão Financeira</p>
+                <h2 id="offer-title" class="font-heading text-2xl sm:text-3xl font-extrabold text-[#0D264C] leading-snug">
+                  App de Gestão de Resultados Financeiros e Lucratividade
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Tenha uma visão financeira confiável o ano inteiro sem depender de planilhas
+                  quebradas nem de sistemas caros e complexos.
+                </p>
+              </div>
+
+              <ul class="space-y-3 text-sm text-slate-700 pt-2">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-[#188c5b] shrink-0 mt-0.5"></i>
+                  <span>Conciliação de maquininhas e cartões sem duplicar lançamentos</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-[#188c5b] shrink-0 mt-0.5"></i>
+                  <span>DRE gerencial profissional com visão de lucro líquido real</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-[#188c5b] shrink-0 mt-0.5"></i>
+                  <span>Dados 100% privados sob o seu controle</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-[#188c5b] shrink-0 mt-0.5"></i>
+                  <span>Acesso direto no navegador em computadores Windows e Mac</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-[#188c5b] shrink-0 mt-0.5"></i>
+                  <span>Compra segura na Hotmart com liberação rápida</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="lg:col-span-5 bg-[#0D264C] text-white p-7 sm:p-10 flex flex-col justify-between gap-8">
+              <div class="space-y-4">
+                <span id="offer-plan-label" class="text-xs text-slate-300 block">Plano anual</span>
+                <div class="flex items-baseline gap-1">
+                  <span id="offer-price" class="font-heading text-4xl font-extrabold text-[#26C983] tabular-nums">R$99,90</span>
+                  <span id="offer-suffix" class="text-sm font-semibold text-slate-300">/ano</span>
+                </div>
+                <div class="pt-4 border-t border-white/10 space-y-2.5 text-xs text-slate-300">
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-[#26C983] shrink-0"></i>
+                    <span>Pagamento processado em ambiente seguro na Hotmart</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="lock" class="w-4 h-4 text-[#26C983] shrink-0"></i>
+                    <span>Privacidade total dos dados financeiros da sua empresa</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-3">
+                <a
+                  href="https://go.hotmart.com/F109317463L"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id="offer-buy-cta"
+                  class="w-full inline-flex items-center justify-center gap-2 bg-[#26C983] hover:bg-[#1eb072] text-[#081933] font-heading font-bold py-3.5 px-5 rounded-xl text-sm transition-colors whitespace-nowrap"
+                >
+                  Adquirir na Hotmart
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <a
+                  href="https://gestaoderesultados-hubplanilhas.ai.studio"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-slate-200 hover:text-[#26C983] py-1 transition-colors whitespace-nowrap"
+                >
+                  Já adquiriu? Acessar o App
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="py-20 bg-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center space-y-2 mb-12">
+            <p class="text-xs font-semibold text-slate-500 tracking-wide">Tire suas dúvidas</p>
+            <h2 class="font-heading text-3xl font-extrabold text-[#0D264C]">Perguntas Frequentes</h2>
+          </div>
+
+          <div id="faq-container" class="space-y-3"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#081933] text-white pt-14 pb-10 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
+          <div class="md:col-span-5 space-y-4">
+            <img
+              src="https://www.hubplanilhas.com.br/imagens/LogoHubPlanilhas.png"
+              alt="Hub Planilhas"
+              referrerpolicy="no-referrer"
+              class="h-8 w-auto object-contain"
+              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+            />
+            <span class="hidden font-heading font-extrabold tracking-tight text-white text-base">
+              Hub <span class="text-[#26C983]">Planilhas</span>
+            </span>
+            <p class="text-xs sm:text-sm text-slate-400 max-w-sm leading-relaxed">
+              Seu ponto de apoio na gestão da sua empresa. Ferramentas práticas para financeiro,
+              comercial, RH e operações com clareza e simplicidade.
+            </p>
+          </div>
+
+          <div class="md:col-span-3 space-y-3">
+            <h4 class="font-heading font-bold text-sm text-white">Navegação</h4>
+            <ul class="text-xs sm:text-sm text-slate-400 space-y-2">
+              <li><a href="index.html" class="hover:text-[#26C983] transition-colors">Página Principal</a></li>
+              <li><a href="#beneficios" class="hover:text-[#26C983] transition-colors">Benefícios</a></li>
+              <li><a href="#features" class="hover:text-[#26C983] transition-colors">Features do App</a></li>
+              <li><a href="#comprar" class="hover:text-[#26C983] transition-colors">Como Comprar</a></li>
+              <li><a href="https://gestaoderesultados-hubplanilhas.ai.studio" target="_blank" rel="noopener noreferrer" class="hover:text-[#26C983] transition-colors">Acessar o App</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-4 space-y-3">
+            <h4 class="font-heading font-bold text-sm text-white">Atendimento</h4>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Ficou com alguma dúvida antes de assinar o aplicativo? Fale com nosso suporte.
+            </p>
+            <a
+              href="mailto:suporte@hubplanilhas.com.br"
+              class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#26C983] hover:text-white transition-colors"
+            >
+              suporte@hubplanilhas.com.br
+            </a>
+          </div>
+        </div>
+
+        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+          <p>© 2026 Hub Planilhas. Todos os direitos reservados.</p>
+          <div class="flex items-center gap-6">
+            <button type="button" data-legal="termos" class="legal-open-btn hover:text-white transition-colors">Termos de Uso</button>
+            <button type="button" data-legal="privacidade" class="legal-open-btn hover:text-white transition-colors">Política de Privacidade</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL LEGAL -->
+  <div
+    id="legal-modal"
+    class="hidden fixed inset-0 z-[100] bg-[#081933]/70 backdrop-blur-sm flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="legal-modal-title"
+  >
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 max-h-[85vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-100">
+        <h3 id="legal-modal-title" class="font-heading font-bold text-lg text-[#0D264C]"></h3>
+        <button id="legal-modal-close" type="button" aria-label="Fechar janela" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="legal-modal-body" class="mt-4 space-y-3 text-sm text-slate-600 leading-relaxed"></div>
+      <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+        <button id="legal-modal-ok" type="button" class="px-5 py-2.5 rounded-lg bg-[#0D264C] hover:bg-[#081933] text-white text-sm font-semibold transition-colors whitespace-nowrap">
+          Entendi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const SHEETS_API_URL =
+        'https://script.google.com/macros/s/AKfycbxHZlVMAaUQ0j0bOI1MzOW4bhkEsaK3Z9vba9RwaNSNTYTq_fjOpaqh0yb7nX7PNpJN/exec';
+      const TARGET_PRODUCT_ID = 'PROD-1798733395189';
+      const DEFAULT_BUY_URL = 'https://go.hotmart.com/F109317463L';
+
+      const DRE_SCENARIOS = {
+        mes: {
+          periodoLabel: 'Exemplo mensal ilustrativo',
+          faturamento: 48000,
+          taxasCartao: 1824,
+          custosVariaveis: 19200,
+          despesasFixas: 15800,
+        },
+        trimestre: {
+          periodoLabel: 'Acumulado de 3 meses ilustrativo',
+          faturamento: 146500,
+          taxasCartao: 5420,
+          custosVariaveis: 57135,
+          despesasFixas: 47400,
+        },
+        enxuto: {
+          periodoLabel: 'Operação enxuta ilustrativa',
+          faturamento: 25000,
+          taxasCartao: 850,
+          custosVariaveis: 8750,
+          despesasFixas: 8900,
+        },
+      };
+
+      const FAQ_ITEMS = [
+        {
+          id: 'fin-faq-1',
+          question: '1. O aplicativo substitui um sistema ERP caro?',
+          answer:
+            'Para acompanhar faturamento, taxas de cartão, custos, despesas, DRE e lucro líquido real em pequenas empresas, sim. Ele entrega visão gerencial clara sem mensalidades pesadas nem implantação demorada.',
+        },
+        {
+          id: 'fin-faq-2',
+          question: '2. Como funciona a conciliação de maquininhas e cartões?',
+          answer:
+            'Os recebimentos e taxas são conferidos sem duplicar lançamentos no seu resultado. Assim você enxerga exatamente o valor líquido que entra e quanto ficou retido em taxas.',
+        },
+        {
+          id: 'fin-faq-3',
+          question: '3. Os dados financeiros da minha empresa ficam privados?',
+          answer:
+            'Sim. Os números da sua operação ficam 100% sob seu controle e não são compartilhados com terceiros.',
+        },
+        {
+          id: 'fin-faq-4',
+          question: '4. Preciso instalar algum programa no computador?',
+          answer:
+            'Não. O acesso é direto pelo navegador em gestaoderesultados-hubplanilhas.ai.studio, funcionando em computadores Windows e Mac.',
+        },
+        {
+          id: 'fin-faq-5',
+          question: '5. Como funciona o pagamento anual?',
+          answer:
+            'Você realiza uma assinatura segura pela Hotmart com valor anual acessível. Assim você garante 12 meses de uso com previsibilidade no orçamento da empresa.',
+        },
+      ];
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      function icon(name, className) {
+        const i = document.createElement('i');
+        i.setAttribute('data-lucide', name);
+        if (className) i.className = className;
+        return i;
+      }
+
+      function refreshIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      function safeHref(url) {
+        if (!url || typeof url !== 'string') return null;
+        try {
+          const parsed = new URL(url.trim());
+          if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+            return parsed.toString();
+          }
+          return null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function formatMoney(num) {
+        return num.toLocaleString('pt-BR', {
+          style: 'currency',
+          currency: 'BRL',
+          maximumFractionDigits: 0,
+        });
+      }
+
+      function formatMoneyCents(num) {
+        return num.toLocaleString('pt-BR', {
+          style: 'currency',
+          currency: 'BRL',
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        });
+      }
+
+      function formatCurrencyBRL(value) {
+        if (!value) return '';
+        const t = String(value).trim();
+        if (t.startsWith('R$')) return t;
+        const normalized = t.indexOf(',') !== -1 ? t.replace(/\./g, '').replace(',', '.') : t;
+        const num = Number(normalized);
+        if (isFinite(num)) {
+          return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(num);
+        }
+        return 'R$' + t;
+      }
+
+      // 1. Mobile Menu
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('mobile-menu-icon-open');
+      const iconClose = document.getElementById('mobile-menu-icon-close');
+      function setMobileMenu(open) {
+        mobileMenu.classList.toggle('hidden', !open);
+        iconOpen.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      }
+      menuBtn.addEventListener('click', function () {
+        setMobileMenu(mobileMenu.classList.contains('hidden'));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMobileMenu(false);
+        });
+      });
+
+      // 2. Hero DRE Preview
+      function renderDre(key) {
+        const sc = DRE_SCENARIOS[key] || DRE_SCENARIOS.mes;
+        const lucro = sc.faturamento - sc.taxasCartao - sc.custosVariaveis - sc.despesasFixas;
+        const margem = sc.faturamento > 0 ? (lucro / sc.faturamento) * 100 : 0;
+
+        document.getElementById('dre-lucro').textContent = formatMoney(lucro);
+        document.getElementById('dre-margem').textContent =
+          'Margem de ' + margem.toFixed(1).replace('.', ',') + '%';
+        document.getElementById('dre-fat').textContent = formatMoney(sc.faturamento);
+        document.getElementById('dre-taxas-mini').textContent = 'Taxas: ' + formatMoney(sc.taxasCartao);
+        document.getElementById('dre-row-fat').textContent = formatMoney(sc.faturamento);
+        document.getElementById('dre-row-taxas').textContent = '(' + formatMoney(sc.taxasCartao) + ')';
+        document.getElementById('dre-row-var').textContent = '(' + formatMoney(sc.custosVariaveis) + ')';
+        document.getElementById('dre-row-fixo').textContent = '(' + formatMoney(sc.despesasFixas) + ')';
+        document.getElementById('dre-row-final').textContent = formatMoney(lucro);
+        document.getElementById('dre-periodo-label').textContent = sc.periodoLabel;
+
+        document.querySelectorAll('.dre-tab').forEach(function (btn) {
+          const active = btn.getAttribute('data-scenario') === key;
+          btn.className =
+            'dre-tab px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors whitespace-nowrap ' +
+            (active ? 'bg-[#26C983] text-[#081933]' : 'text-slate-300 hover:text-white');
+        });
+      }
+      document.querySelectorAll('.dre-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderDre(btn.getAttribute('data-scenario') || 'mes');
+        });
+      });
+      renderDre('mes');
+
+      // 3. Interactive Profit Calculator
+      const inputs = {
+        fat: document.getElementById('fin-fat'),
+        taxa: document.getElementById('fin-taxa'),
+        varPct: document.getElementById('fin-var'),
+        fixo: document.getElementById('fin-fixo'),
+      };
+      function recalc() {
+        const fat = Math.max(0, parseFloat(inputs.fat.value) || 0);
+        const taxaPct = Math.max(0, Math.min(40, parseFloat(inputs.taxa.value) || 0));
+        const varPct = Math.max(0, Math.min(95, parseFloat(inputs.varPct.value) || 0));
+        const fixo = Math.max(0, parseFloat(inputs.fixo.value) || 0);
+
+        const taxasVal = fat * (taxaPct / 100);
+        const varVal = fat * (varPct / 100);
+        const margemContrib = fat - taxasVal - varVal;
+        const lucro = margemContrib - fixo;
+        const margemPct = fat > 0 ? (lucro / fat) * 100 : 0;
+        const contribPct = fat > 0 ? (margemContrib / fat) * 100 : 0;
+        const eq = contribPct > 0 ? fixo / (contribPct / 100) : 0;
+
+        const outLucro = document.getElementById('out-lucro');
+        const outMargem = document.getElementById('out-margem');
+        outLucro.textContent = formatMoney(lucro);
+        outLucro.className =
+          'font-heading font-extrabold text-2xl tabular-nums block mt-1 ' +
+          (lucro >= 0 ? 'text-[#26C983]' : 'text-[#FF9012]');
+        outMargem.textContent = margemPct.toFixed(1).replace('.', ',') + '%';
+        outMargem.className =
+          'font-heading font-extrabold text-2xl tabular-nums block mt-1 ' +
+          (lucro >= 0 ? 'text-white' : 'text-[#FF9012]');
+        document.getElementById('out-taxas').textContent = formatMoney(taxasVal);
+        document.getElementById('out-var').textContent = formatMoney(varVal);
+        document.getElementById('out-sobra').textContent = formatMoneyCents(margemPct);
+        document.getElementById('out-eq').textContent = formatMoney(eq);
+      }
+      Object.keys(inputs).forEach(function (k) {
+        inputs[k].addEventListener('input', recalc);
+      });
+      document.getElementById('fin-reset').addEventListener('click', function () {
+        inputs.fat.value = '40000';
+        inputs.taxa.value = '3.8';
+        inputs.varPct.value = '38';
+        inputs.fixo.value = '14000';
+        recalc();
+      });
+      recalc();
+
+      // 4. FAQ Accordion
+      let openFaqId = 'fin-faq-1';
+      function renderFaq() {
+        const container = document.getElementById('faq-container');
+        container.innerHTML = '';
+
+        FAQ_ITEMS.forEach(function (item) {
+          const isOpen = openFaqId === item.id;
+          const box = el('div', 'bg-slate-50/70 rounded-xl border border-slate-200 overflow-hidden');
+          const btn = el(
+            'button',
+            'w-full px-5 py-4 text-left font-heading font-bold text-sm sm:text-base text-[#0D264C] flex items-center justify-between gap-4 hover:bg-slate-100/70 transition-colors'
+          );
+          btn.type = 'button';
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          btn.appendChild(el('span', '', item.question));
+          btn.appendChild(icon('chevron-down', 'w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200' + (isOpen ? ' rotate-180' : '')));
+          btn.addEventListener('click', function () {
+            openFaqId = openFaqId === item.id ? null : item.id;
+            renderFaq();
+          });
+          box.appendChild(btn);
+
+          if (isOpen) {
+            box.appendChild(el('div', 'px-5 pb-5 pt-2 text-sm text-slate-600 bg-white border-t border-slate-100 leading-relaxed', item.answer));
+          }
+          container.appendChild(box);
+        });
+
+        refreshIcons();
+      }
+      renderFaq();
+
+      // 5. Legal Modal
+      const legalModal = document.getElementById('legal-modal');
+      const legalTitle = document.getElementById('legal-modal-title');
+      const legalBody = document.getElementById('legal-modal-body');
+
+      function openLegal(kind) {
+        const isTermos = kind === 'termos';
+        legalTitle.textContent = isTermos ? 'Termos de Uso' : 'Política de Privacidade';
+        legalBody.innerHTML = '';
+        const paragraphs = isTermos
+          ? [
+              'Os aplicativos, planilhas e materiais disponibilizados pela Hub Planilhas são de uso exclusivo do comprador ou assinante, sendo proibida a revenda ou redistribuição não autorizada.',
+              'O acesso ao aplicativo é liberado de acordo com o plano escolhido no momento da compra.',
+              'O pagamento é processado em ambiente externo seguro pela Hotmart.',
+            ]
+          : [
+              'Os dados financeiros inseridos por você no aplicativo permanecem sob seu controle e nunca são vendidos ou compartilhados com terceiros.',
+              'Você pode solicitar suporte ou esclarecimentos a qualquer momento pelo email suporte@hubplanilhas.com.br.',
+            ];
+        paragraphs.forEach(function (p) {
+          legalBody.appendChild(el('p', '', p));
+        });
+        legalModal.classList.remove('hidden');
+        refreshIcons();
+      }
+      function closeLegal() {
+        legalModal.classList.add('hidden');
+      }
+      document.querySelectorAll('.legal-open-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openLegal(btn.getAttribute('data-legal'));
+        });
+      });
+      document.getElementById('legal-modal-close').addEventListener('click', closeLegal);
+      document.getElementById('legal-modal-ok').addEventListener('click', closeLegal);
+      legalModal.addEventListener('click', function (e) {
+        if (e.target === legalModal) closeLegal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !legalModal.classList.contains('hidden')) closeLegal();
+      });
+
+      // 6. Sync live price/link from public Google Sheets
+      async function syncOffer() {
+        try {
+          const res = await fetch(SHEETS_API_URL + '?action=listarProdutos', { cache: 'no-store' });
+          const json = await res.json();
+          if (!json || json.status !== 'success' || !Array.isArray(json.data)) return;
+          const prod = json.data.find(function (p) {
+            return (
+              p &&
+              (p.id === TARGET_PRODUCT_ID ||
+                String(p.categoria || '').toLowerCase().indexOf('financeir') !== -1 ||
+                String(p.nome || '').toLowerCase().indexOf('lucratividade') !== -1)
+            );
+          });
+          if (!prod) return;
+
+          const buyUrl = safeHref(prod.url) || DEFAULT_BUY_URL;
+          const suffixRe = /\s*\/\s*(m[eê]s|mensal|semestre|semestral|ano|anual)\s*$/i;
+          const rawPreco = String(prod.preco || '').trim();
+          const match = rawPreco.match(suffixRe);
+          let suffix = '/ano';
+          let planLabel = 'Plano anual';
+          if (match) {
+            const tok = match[1].toLowerCase();
+            if (tok === 'mês' || tok === 'mes' || tok === 'mensal') {
+              suffix = '/mês';
+              planLabel = 'Plano mensal';
+            } else if (tok === 'semestre' || tok === 'semestral') {
+              suffix = '/semestre';
+              planLabel = 'Plano semestral';
+            } else {
+              suffix = '/ano';
+              planLabel = 'Plano anual';
+            }
+          } else if (rawPreco) {
+            suffix = '';
+            planLabel = 'Pagamento único';
+          }
+          const cleanVal = rawPreco ? formatCurrencyBRL(rawPreco.replace(suffixRe, '').trim()) : 'R$99,90';
+          const fullText = cleanVal + suffix;
+
+          if (prod.nome) {
+            document.getElementById('offer-title').textContent = prod.nome;
+          }
+          document.getElementById('offer-price').textContent = cleanVal;
+          document.getElementById('offer-suffix').textContent = suffix;
+          document.getElementById('offer-plan-label').textContent = planLabel;
+          document.getElementById('proof-price').textContent = fullText;
+
+          ['header-cta', 'hero-buy-cta', 'calc-buy-cta', 'step-buy-cta', 'offer-buy-cta', 'mobile-cta'].forEach(function (id) {
+            const node = document.getElementById(id);
+            if (node) node.href = buyUrl;
+          });
+        } catch (_) {}
+      }
+
+      refreshIcons();
+      syncOffer();
+    })();
+  </script>
+</body>
+</html>
