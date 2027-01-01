@@ -720,15 +720,28 @@
               </div>
 
               <div class="space-y-3">
+                <button
+                  type="button"
+                  id="payment_button"
+                  aria-label="Adquirir na Hotmart"
+                  class="w-full inline-flex items-center justify-center bg-gradient-to-b from-[#32CD32] to-[#008000] hover:brightness-105 border-0 rounded px-6 py-3.5 text-white font-semibold text-lg cursor-pointer transition"
+                >
+                  <img
+                    src="https://static.hotmart.com/img/btn-buy-green.png"
+                    alt="Comprar na Hotmart"
+                    referrerpolicy="no-referrer"
+                    class="max-h-9 w-auto object-contain"
+                  />
+                </button>
                 <a
                   href="https://go.hotmart.com/F109317463L"
                   target="_blank"
                   rel="noopener noreferrer"
                   id="offer-buy-cta"
-                  class="w-full inline-flex items-center justify-center gap-2 bg-[#26C983] hover:bg-[#1eb072] text-[#081933] font-heading font-bold py-3.5 px-5 rounded-xl text-sm transition-colors whitespace-nowrap"
+                  class="w-full inline-flex items-center justify-center gap-1.5 text-xs font-medium text-slate-300 hover:text-[#26C983] py-0.5 transition-colors whitespace-nowrap"
                 >
-                  Adquirir na Hotmart
-                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  Ou abrir pagamento na Hotmart
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                 </a>
                 <a
                   href="https://gestaoderesultados-hubplanilhas.ai.studio"
@@ -1201,6 +1214,16 @@
 
       refreshIcons();
       syncOffer();
+
+      var hotmartScript = document.createElement('script');
+      hotmartScript.src = 'https://checkout.hotmart.com/lib/hotmart-checkout-elements.js';
+      hotmartScript.onload = function () {
+        if (window.checkoutElements) {
+          var elements = window.checkoutElements.init('overlayCheckout', { off: 'p6io87mr' });
+          elements.attach('#payment_button');
+        }
+      };
+      document.head.appendChild(hotmartScript);
     })();
   </script>
 </body>
