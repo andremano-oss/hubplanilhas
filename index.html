@@ -1045,9 +1045,23 @@
           const primaryOpt = priceOptions[0] || null;
           const periodSuffixMap = { unico: '', mensal: '/mês', semestral: '/semestre', anual: '/ano' };
           const periodLabelMap = { unico: 'único', mensal: 'mensal', semestral: 'semestral', anual: 'anual' };
-          const primaryPer = primaryOpt && primaryOpt.periodicidade ? String(primaryOpt.periodicidade).toLowerCase() : 'unico';
+          const periodSuffixRe = /\s*\/\s*(m[eê]s|mensal|semestre|semestral|ano|anual)\s*$/i;
+          const fallbackRaw = String(prod.preco || '').trim();
+          const fallbackMatch = fallbackRaw.match(periodSuffixRe);
+          let fallbackPer = 'unico';
+          if (fallbackMatch) {
+            const tok = fallbackMatch[1].toLowerCase();
+            if (tok === 'ano' || tok === 'anual') fallbackPer = 'anual';
+            else if (tok === 'semestre' || tok === 'semestral') fallbackPer = 'semestral';
+            else fallbackPer = 'mensal';
+          }
+          const primaryPer = primaryOpt && primaryOpt.periodicidade
+            ? String(primaryOpt.periodicidade).toLowerCase()
+            : fallbackPer;
           const primarySuffix = periodSuffixMap[primaryPer] || '';
-          const rawPrice = String((primaryOpt && primaryOpt.valor) || prod.preco || '').trim();
+          const rawPrice = String((primaryOpt && primaryOpt.valor) || fallbackRaw)
+            .replace(periodSuffixRe, '')
+            .trim();
           const cleanedPrice = rawPrice.replace(/R\$/gi, '').trim();
           const normalizedPrice = cleanedPrice.indexOf(',') !== -1
             ? cleanedPrice.replace(/\./g, '').replace(',', '.')
@@ -1062,7 +1076,7 @@
               : 'Gratuito';
           const priceMetaLabel = !available
             ? 'Lançamento'
-            : primaryOpt && primaryPer !== 'unico'
+            : primaryPer !== 'unico'
               ? 'Plano ' + (periodLabelMap[primaryPer] || primaryPer)
               : isApp
                 ? 'Acesso imediato'
@@ -1104,7 +1118,7 @@
               const strong = el('strong', 'font-semibold text-[#0D264C]', formatCurrencyBRL(opt.valor));
               span.appendChild(strong);
               const per = opt.periodicidade ? String(opt.periodicidade).toLowerCase() : 'unico';
-              span.appendChild(document.createTextNode(per === 'unico' ? ' (único)' : ' ' + (periodSuffixMap[per] || '')));
+              span.appendChild(document.createTextNode(per === 'unico' ? ' (único)' : (periodSuffixMap[per] || '')));
               list.appendChild(span);
             });
             extraWrap.appendChild(list);
