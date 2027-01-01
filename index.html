@@ -1168,13 +1168,7 @@
               detailLink.target = '_blank';
               detailLink.rel = 'noopener noreferrer';
             }
-            detailLink.appendChild(
-              document.createTextNode(
-                isFinanceApp && !configuredLandingHref
-                  ? 'Ver página completa e simular lucro'
-                  : 'Ver página completa'
-              )
-            );
+            detailLink.appendChild(document.createTextNode('Ver Detalhes'));
             detailLink.appendChild(icon('arrow-right', 'w-3.5 h-3.5'));
             detailWrap.appendChild(detailLink);
             body.appendChild(detailWrap);
