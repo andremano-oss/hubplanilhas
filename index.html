@@ -1063,7 +1063,15 @@
           const isRH = cat.indexOf('pessoas') !== -1 || cat.indexOf('rh') !== -1;
           const href = safeHref(prod.url);
           const available = Boolean(prod.disponivel !== false && href);
-          const priceOptions = Array.isArray(prod.precos) && prod.precos.length > 0 ? prod.precos : [];
+          let priceOptions = [];
+          if (Array.isArray(prod.precos) && prod.precos.length > 0) {
+            priceOptions = prod.precos;
+          } else if (typeof prod.precos === 'string' && prod.precos.trim().charAt(0) === '[') {
+            try {
+              const parsedPrecos = JSON.parse(prod.precos);
+              if (Array.isArray(parsedPrecos)) priceOptions = parsedPrecos;
+            } catch (_) {}
+          }
           const primaryOpt = priceOptions[0] || null;
           const periodSuffixMap = { unico: '', mensal: '/mês', semestral: '/semestre', anual: '/ano' };
           const periodLabelMap = { unico: 'único', mensal: 'mensal', semestral: 'semestral', anual: 'anual' };
@@ -1151,11 +1159,10 @@
             prod.id === 'PROD-1798733395189' ||
             (isApp && (isFinance || String(prod.nome || '').toLowerCase().indexOf('lucratividade') !== -1));
           const rawLanding = prod.urlLandingPage ? String(prod.urlLandingPage).trim() : '';
-          const mappedLanding =
-            rawLanding === '/app/gestao-financeira' ? 'app-gestao-financeira.html' : rawLanding;
-          const configuredLandingHref = safeHref(mappedLanding);
+          const configuredLandingHref = safeHref(rawLanding);
           const landingHref =
-            configuredLandingHref || (isFinanceApp ? 'app-gestao-financeira.html' : null);
+            configuredLandingHref ||
+            (isFinanceApp ? 'https://hubplanilhas.com.br/apps/gestao-financeira.html' : null);
 
           if (landingHref) {
             const detailWrap = el('div', 'pt-1');
