@@ -632,42 +632,6 @@
         },
       ];
 
-      const PRODUTOS_BASE = [
-        {
-          id: 'prod-funil-vendas',
-          nome: 'Planilha de Funil de Vendas & Previsibilidade',
-          tipo: 'Planilha',
-          categoria: 'Gestão Comercial',
-          descricao:
-            'Calcule automaticamente quantas conversões precisa por etapa, identifique gargalos e preveja seu faturamento mensal com base em histórico.',
-          preco: '49,90',
-          url: FUNNEL_HOTMART_URL,
-          disponivel: true,
-        },
-        {
-          id: 'prod-dre-fluxo',
-          nome: 'DRE Gerencial & Fluxo de Caixa Integrado',
-          tipo: 'Planilha',
-          categoria: 'Finanças',
-          descricao:
-            'Controle de entradas, saídas, DRE simplificada, margem de contribuição e ponto de equilíbrio sem complicar a rotina.',
-          preco: '',
-          url: '',
-          disponivel: false,
-        },
-        {
-          id: 'prod-rh-turnover',
-          nome: 'Painel de Indicadores de RH & Turnover',
-          tipo: 'Planilha',
-          categoria: 'Gestão de Pessoas',
-          descricao:
-            'Acompanhe taxa de rotatividade (turnover), absenteísmo, custos por contratação e pesquisas de clima da equipe.',
-          preco: '',
-          url: '',
-          disponivel: false,
-        },
-      ];
-
       const FAQ_ITEMS = [
         {
           id: 'faq-1',
@@ -1029,10 +993,67 @@
         refreshIcons();
       }
 
+      function renderProdutosLoading() {
+        const container = document.getElementById('produtos-container');
+        container.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
+        container.setAttribute('aria-busy', 'true');
+        container.innerHTML = '';
+        for (let i = 0; i < 2; i += 1) {
+          const skel = el(
+            'div',
+            'rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden animate-pulse flex flex-col justify-between min-h-[300px]'
+          );
+          const body = el('div', 'p-6 space-y-4');
+          const top = el('div', 'flex items-start justify-between');
+          top.appendChild(el('div', 'w-11 h-11 rounded-xl bg-slate-200'));
+          top.appendChild(el('div', 'h-4 w-24 rounded bg-slate-200'));
+          body.appendChild(top);
+          const titleWrap = el('div', 'space-y-2 pt-2');
+          titleWrap.appendChild(el('div', 'h-5 w-4/5 rounded bg-slate-200'));
+          titleWrap.appendChild(el('div', 'h-3.5 w-1/3 rounded bg-slate-200'));
+          body.appendChild(titleWrap);
+          const descWrap = el('div', 'space-y-2 pt-2');
+          descWrap.appendChild(el('div', 'h-3.5 w-full rounded bg-slate-200'));
+          descWrap.appendChild(el('div', 'h-3.5 w-5/6 rounded bg-slate-200'));
+          body.appendChild(descWrap);
+          skel.appendChild(body);
+          const foot = el(
+            'div',
+            'px-6 py-4 bg-white border-t border-slate-200/70 flex items-center justify-between'
+          );
+          const priceSkel = el('div', 'space-y-1.5');
+          priceSkel.appendChild(el('div', 'h-3 w-20 rounded bg-slate-200'));
+          priceSkel.appendChild(el('div', 'h-5 w-24 rounded bg-slate-200'));
+          foot.appendChild(priceSkel);
+          foot.appendChild(el('div', 'h-9 w-24 rounded-lg bg-slate-200'));
+          skel.appendChild(foot);
+          container.appendChild(skel);
+        }
+      }
+
       // 4. Render Produtos (Planilhas e Apps)
       function renderProdutos(produtos) {
         const container = document.getElementById('produtos-container');
+        container.removeAttribute('aria-busy');
         container.innerHTML = '';
+
+        if (!Array.isArray(produtos) || produtos.length === 0) {
+          container.className = 'grid grid-cols-1';
+          const empty = el(
+            'div',
+            'rounded-2xl border border-slate-200 bg-slate-50 p-10 text-center'
+          );
+          empty.appendChild(
+            el('p', 'font-heading font-bold text-[#0D264C]', 'Nenhuma ferramenta disponível no momento')
+          );
+          empty.appendChild(
+            el('p', 'text-sm text-slate-600 mt-1', 'Novas planilhas e aplicativos estão sendo publicados em breve.')
+          );
+          container.appendChild(empty);
+          return;
+        }
+
+        container.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
 
         produtos.forEach(function (prod) {
           const tipo = String(prod.tipo || '').toLowerCase();
@@ -1124,6 +1145,39 @@
             });
             extraWrap.appendChild(list);
             body.appendChild(extraWrap);
+          }
+
+          const isFinanceApp =
+            prod.id === 'PROD-1798733395189' ||
+            (isApp && (isFinance || String(prod.nome || '').toLowerCase().indexOf('lucratividade') !== -1));
+          const rawLanding = prod.urlLandingPage ? String(prod.urlLandingPage).trim() : '';
+          const mappedLanding =
+            rawLanding === '/app/gestao-financeira' ? 'app-gestao-financeira.html' : rawLanding;
+          const configuredLandingHref = safeHref(mappedLanding);
+          const landingHref =
+            configuredLandingHref || (isFinanceApp ? 'app-gestao-financeira.html' : null);
+
+          if (landingHref) {
+            const detailWrap = el('div', 'pt-1');
+            const detailLink = el(
+              'a',
+              'inline-flex items-center gap-1.5 text-xs font-semibold text-[#188c5b] hover:text-[#0D264C] underline underline-offset-4 decoration-emerald-200 hover:decoration-[#0D264C] transition-colors'
+            );
+            detailLink.href = landingHref;
+            if (/^https?:\/\//i.test(landingHref)) {
+              detailLink.target = '_blank';
+              detailLink.rel = 'noopener noreferrer';
+            }
+            detailLink.appendChild(
+              document.createTextNode(
+                isFinanceApp && !configuredLandingHref
+                  ? 'Ver página completa e simular lucro'
+                  : 'Ver página completa'
+              )
+            );
+            detailLink.appendChild(icon('arrow-right', 'w-3.5 h-3.5'));
+            detailWrap.appendChild(detailLink);
+            body.appendChild(detailWrap);
           }
 
           card.appendChild(body);
@@ -1369,12 +1423,13 @@
 
       // 9. Initial Render + Live Sync from Public Google Sheets
       renderCursos(CURSOS_BASE);
-      renderProdutos(PRODUTOS_BASE);
+      renderProdutosLoading();
       renderMentor(MENTOR_DATA);
       renderFaq();
       refreshIcons();
 
       async function loadFromSheets() {
+        const produtosPromise = refreshProdutosFromSheets(true);
         try {
           const res = await fetch(SHEETS_API_URL + '?action=listarCursos');
           const json = await res.json();
@@ -1419,24 +1474,32 @@
           }
         } catch (_) {}
 
-        await refreshProdutosFromSheets();
+        await produtosPromise;
       }
 
-      async function refreshProdutosFromSheets() {
+      let hasLoadedRealProdutos = false;
+      async function refreshProdutosFromSheets(isInitial) {
         try {
           const res = await fetch(SHEETS_API_URL + '?action=listarProdutos', { cache: 'no-store' });
           const json = await res.json();
-          if (json && json.status === 'success' && Array.isArray(json.data) && json.data.length > 0) {
+          if (json && json.status === 'success' && Array.isArray(json.data)) {
             const mapped = json.data
               .filter(function (p) { return Boolean(p && String(p.nome || '').trim()); })
               .map(function (p) {
                 return Object.assign({}, p, { disponivel: Boolean(safeHref(p.url)) });
               });
-            if (mapped.length > 0) {
-              renderProdutos(mapped);
-            }
+            hasLoadedRealProdutos = true;
+            renderProdutos(mapped);
+            return;
           }
-        } catch (_) {}
+          if (isInitial && !hasLoadedRealProdutos) {
+            renderProdutos([]);
+          }
+        } catch (_) {
+          if (isInitial && !hasLoadedRealProdutos) {
+            renderProdutos([]);
+          }
+        }
       }
 
       document.addEventListener('visibilitychange', function () {
